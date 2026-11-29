@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="445" viewBox="0 0 960 445" role="img" aria-label="Left: share of sales by channel each quarter from 2025 Q1 to 2026 Q3. DoorDash rises from about 20 to 30% of sales; own online ordering reaches 22% as phone delivery and walk-in pickup shrink. Right: new identifiable guests, indexed to mid-2025 = 100, fall to about 85 per dollar of in-house sales and 65 per in-house order.">
-<rect width="960" height="445" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="465" viewBox="0 0 960 465" role="img" aria-label="Left: share of sales by channel each quarter from 2025 Q1 to 2026 Q3. DoorDash rises from about 20 to 30% of sales; online pickup reaches 14% and online delivery 8% as phone delivery and walk-in pickup shrink. Right: new identifiable guests, indexed to mid-2025 = 100, fall to about 85 per dollar of in-house sales and 65 per in-house order.">
+<rect width="960" height="465" fill="#ffffff"/>
 <style>text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;fill:#191919}.s{fill:#666666;font-size:12px}.h{font-size:15px;font-weight:650}.v{font-size:12px;font-weight:600}</style>
 <text class="h" x="20" y="30">Where sales came from</text>
 <text class="s" x="20" y="50">Share of sales by channel (store ledger + Toast)</text>
@@ -28,32 +28,37 @@
 <rect x="250.5" y="130.3" width="39.0" height="45.6" fill="#f2a600"><title>2025Q4 · Phone delivery: 17% of sales</title></rect>
 <rect x="250.5" y="71.0" width="39.0" height="57.3" fill="#f47230"><title>2025Q4 · DoorDash: 21% of sales</title></rect>
 <text class="s" x="270.0" y="367" text-anchor="middle">Q4</text>
-<rect x="313.4" y="218.4" width="39.0" height="130.6" fill="#257de0"><title>2026Q1 · Walk-in / pickup: 47% of sales</title></rect>
-<rect x="313.4" y="201.3" width="39.0" height="15.1" fill="#f2a600"><title>2026Q1 · Phone delivery: 6% of sales</title></rect>
-<rect x="313.4" y="153.1" width="39.0" height="46.2" fill="#00b894"><title>2026Q1 · Own online ordering: 17% of sales</title></rect>
-<rect x="313.4" y="71.0" width="39.0" height="80.1" fill="#f47230"><title>2026Q1 · DoorDash: 29% of sales</title></rect>
+<rect x="313.4" y="218.6" width="39.0" height="130.4" fill="#257de0"><title>2026Q1 · Walk-in / pickup: 47% of sales</title></rect>
+<rect x="313.4" y="201.5" width="39.0" height="15.1" fill="#f2a600"><title>2026Q1 · Phone delivery: 6% of sales</title></rect>
+<rect x="313.4" y="168.4" width="39.0" height="31.0" fill="#00b894"><title>2026Q1 · Online pickup: 12% of sales</title></rect>
+<rect x="313.4" y="153.0" width="39.0" height="13.4" fill="#6a4ce2"><title>2026Q1 · Online delivery: 6% of sales</title></rect>
+<rect x="313.4" y="71.0" width="39.0" height="80.0" fill="#f47230"><title>2026Q1 · DoorDash: 29% of sales</title></rect>
 <text class="s" x="332.9" y="367" text-anchor="middle">Q1</text><text class="s" x="332.9" y="382" text-anchor="middle">2026</text>
 <rect x="376.2" y="227.0" width="39.0" height="122.0" fill="#257de0"><title>2026Q2 · Walk-in / pickup: 44% of sales</title></rect>
 <rect x="376.2" y="211.8" width="39.0" height="13.1" fill="#f2a600"><title>2026Q2 · Phone delivery: 5% of sales</title></rect>
-<rect x="376.2" y="153.6" width="39.0" height="56.2" fill="#00b894"><title>2026Q2 · Own online ordering: 21% of sales</title></rect>
+<rect x="376.2" y="168.2" width="39.0" height="41.7" fill="#00b894"><title>2026Q2 · Online pickup: 16% of sales</title></rect>
+<rect x="376.2" y="153.6" width="39.0" height="12.6" fill="#6a4ce2"><title>2026Q2 · Online delivery: 5% of sales</title></rect>
 <rect x="376.2" y="71.0" width="39.0" height="80.6" fill="#f47230"><title>2026Q2 · DoorDash: 30% of sales</title></rect>
 <text class="s" x="395.7" y="367" text-anchor="middle">Q2</text>
 <rect x="439.1" y="229.3" width="39.0" height="119.7" fill="#257de0"><title>2026Q3 · Walk-in / pickup: 44% of sales</title></rect>
 <text class="v" x="458.6" y="293.2" text-anchor="middle" style="fill:#fff">44%</text>
 <rect x="439.1" y="216.2" width="39.0" height="11.1" fill="#f2a600"><title>2026Q3 · Phone delivery: 5% of sales</title></rect>
-<rect x="439.1" y="153.5" width="39.0" height="60.7" fill="#00b894"><title>2026Q3 · Own online ordering: 22% of sales</title></rect>
-<text class="v" x="458.6" y="187.8" text-anchor="middle" style="fill:#fff">22%</text>
+<rect x="439.1" y="175.9" width="39.0" height="38.3" fill="#00b894"><title>2026Q3 · Online pickup: 14% of sales</title></rect>
+<text class="v" x="458.6" y="199.0" text-anchor="middle" style="fill:#fff">14%</text>
+<rect x="439.1" y="153.5" width="39.0" height="20.4" fill="#6a4ce2"><title>2026Q3 · Online delivery: 8% of sales</title></rect>
 <rect x="439.1" y="71.0" width="39.0" height="80.5" fill="#f47230"><title>2026Q3 · DoorDash: 30% of sales</title></rect>
 <text class="v" x="458.6" y="115.3" text-anchor="middle" style="fill:#fff">30%</text>
 <text class="s" x="458.6" y="367" text-anchor="middle">Q3</text>
 <rect x="50" y="396" width="10" height="10" rx="2" fill="#257de0"/>
 <text class="s" x="65" y="405">Walk-in / pickup</text>
-<rect x="188.6" y="396" width="10" height="10" rx="2" fill="#f2a600"/>
-<text class="s" x="203.6" y="405">Phone delivery</text>
-<rect x="314.0" y="396" width="10" height="10" rx="2" fill="#00b894"/>
-<text class="s" x="329.0" y="405">Own online ordering</text>
-<rect x="472.4" y="396" width="10" height="10" rx="2" fill="#f47230"/>
-<text class="s" x="487.4" y="405">DoorDash</text>
+<rect x="200" y="396" width="10" height="10" rx="2" fill="#f2a600"/>
+<text class="s" x="215" y="405">Phone delivery</text>
+<rect x="350" y="396" width="10" height="10" rx="2" fill="#00b894"/>
+<text class="s" x="365" y="405">Online pickup</text>
+<rect x="50" y="416" width="10" height="10" rx="2" fill="#6a4ce2"/>
+<text class="s" x="65" y="425">Online delivery</text>
+<rect x="200" y="416" width="10" height="10" rx="2" fill="#f47230"/>
+<text class="s" x="215" y="425">DoorDash</text>
 <text class="h" x="560" y="30">New guests the store can reach again</text>
 <text class="s" x="560" y="50">New identifiable guests, index (mid-2025 = 100)</text>
 <line x1="590" x2="890" y1="350.0" y2="350.0" stroke="#e4e7ea"/>

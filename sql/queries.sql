@@ -121,11 +121,15 @@ GROUP BY quarter
 ORDER BY quarter;
 
 -- name: in_house_split
--- How in-house payments split between walk-in/pickup, phone delivery and own online ordering (Toast).
-SELECT quarter, channel, SUM(amount) AS amount
+-- How in-house payments split between walk-in/pickup, phone delivery, online pickup and online delivery (Toast).
+SELECT quarter,
+       CASE dining_option WHEN 'Online Pickup'   THEN 'online_pickup'
+                          WHEN 'Online Delivery' THEN 'online_delivery'
+                          ELSE channel END AS channel,
+       SUM(amount) AS amount
 FROM payments_q
 WHERE channel IN ('in_store', 'own_delivery_phone', 'own_online')
-GROUP BY quarter, channel;
+GROUP BY 1, 2;
 
 -- name: capture_vs_sales
 -- New identifiable guests against in-house sales (ledger), not just order counts: a run of

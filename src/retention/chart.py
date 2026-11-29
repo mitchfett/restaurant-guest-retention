@@ -14,7 +14,8 @@ from .ingest import ROOT
 QUARTERS = ["2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"]  # full quarters only
 # Stack order bottom -> top; colours from the validated categorical palette (adjacent pairs pass CVD checks).
 CHANNELS = [("in_store", "Walk-in / pickup", "#257de0"), ("own_delivery_phone", "Phone delivery", "#f2a600"),
-            ("own_online", "Own online ordering", "#00b894"), ("doordash", "DoorDash", "#f47230")]
+            ("online_pickup", "Online pickup", "#00b894"), ("online_delivery", "Online delivery", "#6a4ce2"),
+            ("doordash", "DoorDash", "#f47230")]
 INK, INK2, GRID, BG = "#191919", "#666666", "#e4e7ea", "#ffffff"
 LINES = [("per_in_house_sales", "per $ of in-house sales", INK, ""),
          ("per_in_house_order", "per in-house order", INK2, "5 4")]
@@ -31,11 +32,11 @@ def svg() -> str:
     mix = d["sales_share_by_quarter_pct"]
     cap = d["capture_index"]["by_quarter"]
     last = QUARTERS[-1]
-    W, H = 960, 445
+    W, H = 960, 465
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
            f'aria-label="Left: share of sales by channel each quarter from 2025 Q1 to 2026 Q3. DoorDash rises from about 20 to '
-           f'{mix[last]["doordash"]:.0f}% of sales; own online ordering reaches {mix[last]["own_online"]:.0f}% as phone delivery '
-           f'and walk-in pickup shrink. Right: new identifiable guests, indexed to mid-2025 = 100, fall to about '
+           f'{mix[last]["doordash"]:.0f}% of sales; online pickup reaches {mix[last]["online_pickup"]:.0f}% and online delivery '
+           f'{mix[last]["online_delivery"]:.0f}% as phone delivery and walk-in pickup shrink. Right: new identifiable guests, indexed to mid-2025 = 100, fall to about '
            f'{cap[last]["per_in_house_sales"]} per dollar of in-house sales and {cap[last]["per_in_house_order"]} per in-house order.">',
            f'<rect width="{W}" height="{H}" fill="{BG}"/>',
            '<style>text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;fill:%s}.s{fill:%s;font-size:12px}'
@@ -66,11 +67,10 @@ def svg() -> str:
                            f'style="fill:#fff">{shares.get(c, 0):.0f}%</text>')
             top -= h
         out.append(qlabel(bx + bw / 2, y0 + ph, q))
-    lx = x0
-    for c, name, col in CHANNELS:
-        out.append(f'<rect x="{lx}" y="{y0 + ph + 46}" width="10" height="10" rx="2" fill="{col}"/>')
-        out.append(f'<text class="s" x="{lx + 15}" y="{y0 + ph + 55}">{name}</text>')
-        lx += 15 + len(name) * 6.6 + 18
+    for j, (c, name, col) in enumerate(CHANNELS):  # two legend rows, three items then two
+        lx, ly = x0 + (j % 3) * 150, y0 + ph + 46 + (j // 3) * 20
+        out.append(f'<rect x="{lx}" y="{ly}" width="10" height="10" rx="2" fill="{col}"/>')
+        out.append(f'<text class="s" x="{lx + 15}" y="{ly + 9}">{name}</text>')
 
     # ---- right: two indexed lines on one scale (same unit: index, mid-2025 = 100)
     x1, pw2 = 590, 300

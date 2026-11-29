@@ -6,12 +6,12 @@ Part of a series: [Project 1 + 2: Restaurant Prospect Intelligence](https://gith
 
 > Published as percentages and indexes only. No guest names, phone numbers, emails or card details are loaded or stored. See [Data handling](#data-handling).
 
-![Left: share of sales by channel, 2025 Q1 to 2026 Q3: DoorDash rises to 30%, own online ordering to 22%. Right: new identifiable guests indexed to mid-2025 = 100, down to 85 per dollar of in-house sales and 65 per in-house order.](docs/capture_vs_channels.svg)
+![Left: share of sales by channel, 2025 Q1 to 2026 Q3: DoorDash rises to 30%; online pickup reaches 14% and online delivery 8% as phone delivery falls to 5%. Right: new identifiable guests indexed to mid-2025 = 100, down to 85 per dollar of in-house sales and 65 per in-house order.](docs/capture_vs_channels.svg)
 
 ## Findings
 
 1. **About 1 in 4 orders (26%) comes from a guest the store can identify.** Those are its larger orders: a known guest's visit is 1.8× the average order. Walk-in pickup, the biggest channel, is almost entirely anonymous.
-2. **DoorDash grew; in-house sales didn't.** Delivery apps have been 20–30% of sales since the first full quarter after opening, and DoorDash's share rose from about 22% in 2025 to about 30% in 2026 while in-house sales stayed flat. Own online ordering reached 22% of sales, mostly by replacing phone delivery and phoned-in pickup. New identifiable guests per dollar of in-house sales fell about 15%, even though online ordering captures email for about 80% of new guests.
+2. **DoorDash grew; in-house sales didn't.** Delivery apps have been 20–30% of sales since the first full quarter after opening, and DoorDash's share rose from about 22% in 2025 to about 30% in 2026 while in-house sales stayed flat. Online pickup replaced phoned-in pickup (pickup overall held steady), but the store's own delivery, phone plus online, fell from about 16% to 11–13% of sales as DoorDash grew. New identifiable guests per dollar of in-house sales fell about 15%, even though online ordering captures email for about 80% of new guests.
 3. **70% of identified guests order once.** This counts only visits tied to a phone number or email, so the true repeat rate is higher. The top 20% of identified guests account for 58% of their spend. Repeat guests return about every 109 days, so the POS's default "lapsed after 30 days" overstates churn for a pizzeria.
 4. **Lapsed regulars are a ready-made win-back list.** They are 18% of known guests and 31% of known-guest spend.
 5. **Only 15% of known guests can be emailed.** 41% gave an email but were never asked to opt in, and the opt-in rate among new guests fell from 58% to 5% within 2026 while email capture held at about 80%.

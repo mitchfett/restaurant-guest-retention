@@ -345,24 +345,27 @@
       "doordash": 29.3,
       "uber": 0.0,
       "in_store": 47.3,
-      "own_delivery_phone": 6.1,
-      "own_online": 17.2
+      "online_delivery": 5.5,
+      "online_pickup": 11.8,
+      "own_delivery_phone": 6.1
     },
     "2026Q2": {
       "partial": false,
       "doordash": 29.5,
       "uber": 0.0,
       "in_store": 44.3,
-      "own_delivery_phone": 5.4,
-      "own_online": 20.8
+      "online_delivery": 5.2,
+      "online_pickup": 15.6,
+      "own_delivery_phone": 5.4
     },
     "2026Q3": {
       "partial": false,
       "doordash": 29.5,
       "uber": 0.0,
       "in_store": 43.5,
-      "own_delivery_phone": 4.7,
-      "own_online": 22.4
+      "online_delivery": 8.0,
+      "online_pickup": 14.4,
+      "own_delivery_phone": 4.7
     },
     "2026Q4": {
       "partial": true,
