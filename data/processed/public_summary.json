@@ -274,6 +274,30 @@
       0.4
     ]
   },
+  "visit_ladder": {
+    "cohort": "people whose first visit was before 2025-06-01 (duplicate profiles merged)",
+    "people": 2393,
+    "reach_visit_per_100": [
+      100.0,
+      40.1,
+      22.6,
+      14.1,
+      10.7,
+      7.6
+    ],
+    "return_rate_pct": [
+      40,
+      56,
+      62,
+      76,
+      72
+    ],
+    "taffer_rule_of_thumb_pct": [
+      40,
+      42,
+      70
+    ]
+  },
   "ledger_note": "From the store's own weekly sales ledger (net sales). Uber Eats ran until mid-2024; DoorDash from December 2023, on a separate tablet until it was connected to Toast in October 2025. In-house sales are split by channel in the same proportions as Toast payments.",
   "sales_share_by_quarter_pct": {
     "2023Q3": {

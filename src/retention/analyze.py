@@ -20,6 +20,8 @@ AS_OF = "2026-11-28"          # guest list export date
 LAPSED_DAYS = 180              # about two typical repeat gaps (see repeat_gap_days)
 PARTIAL_QUARTERS = {"2024Q2", "2024Q4", "2026Q4"}  # quarters with partial order or payment data
 LEDGER_PARTIAL = {"2023Q3", "2026Q4"}               # opening weeks; current quarter
+LADDER_CUTOFF = "2025-06-01"                       # visit ladder: people first seen 18+ months before AS_OF
+TAFFER = [40, 42, 70]                               # Jon Taffer's rule of thumb (AskGaryVee, 2017), no published source
 BASE_QUARTERS = ("2025Q2", "2025Q3")                # index base: full quarters before DoorDash and online ordering joined Toast
 DD_TAKE = (0.20, 0.40)         # owner-reported DoorDash take: ~20% commission, up to ~40% with fees and marketing
 
@@ -39,7 +41,7 @@ def load_queries(path: Path = SQL_DIR / "queries.sql") -> dict[str, str]:
 
 
 def rows(conn: sqlite3.Connection, sql: str) -> list[dict]:
-    cur = conn.execute(sql, {"as_of": AS_OF, "lapsed_days": LAPSED_DAYS})
+    cur = conn.execute(sql, {"as_of": AS_OF, "lapsed_days": LAPSED_DAYS, "ladder_cutoff": LADDER_CUTOFF})
     cols = [d[0] for d in cur.description]
     return [dict(zip(cols, r)) for r in cur.fetchall()]
 
@@ -90,6 +92,16 @@ def run(conn: sqlite3.Connection) -> tuple[dict, dict]:
     base_ih, base_tot = base(weekly, lambda v: v[0]) or 1.0, base(weekly, lambda v: v[1]) or 1.0
     b_o, b_s = base(per_order) or 1.0, base(per_sales) or 1.0
 
+    vl = r["visit_ladder"][0]
+    reach = [vl["people"], vl["v2"], vl["v3"], vl["v4"], vl["v5"], vl["v6"]]
+    ladder = None if not vl["people"] else {
+        "cohort": f"people whose first visit was before {LADDER_CUTOFF} (duplicate profiles merged)",
+        "people": vl["people"],
+        "reach_visit_per_100": [round(100 * n / reach[0], 1) for n in reach],
+        "return_rate_pct": [round(100 * b / a) if a else None for a, b in zip(reach, reach[1:])],
+        "taffer_rule_of_thumb_pct": TAFFER,
+    }
+
     public = {
         "as_of": AS_OF,
         "window": {"orders_from": w["first_day"], "orders_to": w["last_day"]},
@@ -130,6 +142,7 @@ def run(conn: sqlite3.Connection) -> tuple[dict, dict]:
                               "share_of_payments_pct": pct(l12["dd_payments"], l12["payments"]),
                               "fees_as_pct_of_all_sales": [round(t * 100 * l12["doordash"] / l12["total"], 1) for t in DD_TAKE],
                               "take_rates_assumed": list(DD_TAKE)},
+        "visit_ladder": ladder,
         "ledger_note": "From the store's own weekly sales ledger (net sales). Uber Eats ran until mid-2024; DoorDash from "
                        "December 2023, on a separate tablet until it was connected to Toast in October 2025. In-house sales "
                        "are split by channel in the same proportions as Toast payments.",

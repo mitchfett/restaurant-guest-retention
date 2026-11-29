@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-label="Of 100 first-time identified guests, 40 come back for a second visit, 23 a third, 14 a fourth and 8 a sixth. The chance of returning rises with each visit: 40%, 56%, 62%, 76%, 72%. A common rule of thumb implies 17 reach a third visit; this store sees 23.">
+<rect width="760" height="430" fill="#ffffff"/>
+<style>text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;fill:#191919}.s{fill:#666666;font-size:12px}.h{font-size:16px;font-weight:650}.v{font-size:13px;font-weight:650}.r{font-size:12px;font-weight:600}</style>
+<text class="h" x="20" y="30">Of 100 first-time guests, how many come back?</text>
+<text class="s" x="20" y="50">Identified guests first seen before June 2025, so all have had 18+ months to return (2,393 people).</text>
+<text class="s" x="20" y="66">Each visit makes the next more likely; the first return is the hardest.</text>
+<line x1="80" x2="720" y1="330.0" y2="330.0" stroke="#e4e7ea"/>
+<text class="s" x="72" y="334.0" text-anchor="end">0</text>
+<line x1="80" x2="720" y1="215.0" y2="215.0" stroke="#e4e7ea"/>
+<text class="s" x="72" y="219.0" text-anchor="end">50</text>
+<line x1="80" x2="720" y1="100.0" y2="100.0" stroke="#e4e7ea"/>
+<text class="s" x="72" y="104.0" text-anchor="end">100</text>
+<path d="M103.5,330.0 V104.0 q0,-4 4,-4 H159.2 q4,0 4,4 V330.0 Z" fill="#257de0"><title>Visit 1: 100 of 100</title></path>
+<text class="v" x="133.3" y="92.0" text-anchor="middle">100</text>
+<text class="s" x="133.3" y="348" text-anchor="middle">1st visit</text>
+<path d="M210.1,330.0 V241.8 q0,-4 4,-4 H265.9 q4,0 4,4 V330.0 Z" fill="#257de0"><title>Visit 2: 40 of 100</title></path>
+<text class="v" x="240.0" y="221.8" text-anchor="middle">40</text>
+<text class="s" x="240.0" y="348" text-anchor="middle">2nd visit</text>
+<path d="M316.8,330.0 V282.0 q0,-4 4,-4 H372.5 q4,0 4,4 V330.0 Z" fill="#257de0"><title>Visit 3: 23 of 100</title></path>
+<text class="v" x="346.7" y="262.0" text-anchor="middle">23</text>
+<text class="s" x="346.7" y="348" text-anchor="middle">3rd visit</text>
+<path d="M423.5,330.0 V301.6 q0,-4 4,-4 H479.2 q4,0 4,4 V330.0 Z" fill="#257de0"><title>Visit 4: 14 of 100</title></path>
+<text class="v" x="453.3" y="281.6" text-anchor="middle">14</text>
+<text class="s" x="453.3" y="348" text-anchor="middle">4th visit</text>
+<path d="M530.1,330.0 V309.4 q0,-4 4,-4 H585.9 q4,0 4,4 V330.0 Z" fill="#257de0"><title>Visit 5: 11 of 100</title></path>
+<text class="v" x="560.0" y="297.4" text-anchor="middle">11</text>
+<text class="s" x="560.0" y="348" text-anchor="middle">5th visit</text>
+<path d="M636.8,330.0 V316.5 q0,-4 4,-4 H692.5 q4,0 4,4 V330.0 Z" fill="#257de0"><title>Visit 6: 8 of 100</title></path>
+<text class="v" x="666.7" y="304.5" text-anchor="middle">8</text>
+<text class="s" x="666.7" y="348" text-anchor="middle">6th visit</text>
+<text class="s" x="72" y="378" text-anchor="end">Came back</text>
+<text class="r" x="186.7" y="378" text-anchor="middle">→ 40%</text>
+<text class="r" x="293.3" y="378" text-anchor="middle">→ 56%</text>
+<text class="r" x="400.0" y="378" text-anchor="middle">→ 62%</text>
+<text class="r" x="506.7" y="378" text-anchor="middle">→ 76%</text>
+<text class="r" x="613.3" y="378" text-anchor="middle">→ 72%</text>
+<circle cx="240.0" cy="238.0" r="5.5" fill="#ffffff" stroke="#191919" stroke-width="2"><title>Rule of thumb, visit 2: 40 of 100</title></circle>
+<circle cx="346.7" cy="291.4" r="5.5" fill="#ffffff" stroke="#191919" stroke-width="2"><title>Rule of thumb, visit 3: 17 of 100</title></circle>
+<circle cx="453.3" cy="303.0" r="5.5" fill="#ffffff" stroke="#191919" stroke-width="2"><title>Rule of thumb, visit 4: 12 of 100</title></circle>
+<text class="s" x="279.9" y="207.8">60 of 100 never come back.</text>
+<text class="s" x="279.9" y="223.8">That first return is the step to work on.</text>
+<rect x="20" y="399" width="10" height="10" rx="2" fill="#257de0"/>
+<text class="s" x="35" y="408">This store, measured (Toast Guestbook)</text>
+<circle cx="310" cy="404" r="5" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<text class="s" x="321" y="408">Industry rule of thumb: 40%, 42%, 70% (Jon Taffer, 2017; no published source)</text>
+</svg>

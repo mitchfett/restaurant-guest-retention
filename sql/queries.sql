@@ -146,3 +146,17 @@ ORDER BY l.quarter;
 SELECT SUM(doordash) AS doordash, SUM(total) AS total
 FROM ledger_q
 WHERE week_start > date(:as_of, '-364 days');
+
+-- name: visit_ladder
+-- How many people reach each visit count, among people whose first visit was before :ladder_cutoff
+-- (so everyone has had time to come back). Duplicate profiles merged by phone, as in "people".
+WITH p AS (
+    SELECT COALESCE(phone_hash, guest_id) AS person, SUM(total_visits) AS visits, MIN(first_visit_day) AS first_day
+    FROM known_guests
+    GROUP BY person
+)
+SELECT COUNT(*) AS people,
+       SUM(visits >= 2) AS v2, SUM(visits >= 3) AS v3, SUM(visits >= 4) AS v4,
+       SUM(visits >= 5) AS v5, SUM(visits >= 6) AS v6
+FROM p
+WHERE first_day < :ladder_cutoff;

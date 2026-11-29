@@ -61,6 +61,22 @@ After merging 200 duplicate profiles that share a phone number:
 - Guests with five or more visits are 7% of identified guests and 30% of their spend.
 - Repeat guests come back about every **109 days** on average, so Toast's default "lapsed after 30 days" overstates churn for a pizzeria. This report uses 180 days.
 
+**The visit ladder: the first return is the hardest step.** A widely repeated restaurant rule of thumb says a first-time guest has about a 40% chance of a second visit, about 42% of a third, and over 70% of a fourth. It comes from Jon Taffer ([AskGaryVee, 2017](https://garyvaynerchuk.com/three-best-restaurant-tips-customer-retention/)), and no published study behind it could be found. This store's data tests it. Among identified guests first seen before June 2025, so everyone has had 18+ months to return (2,393 people, duplicates merged):
+
+![Of 100 first-time guests, 40 come back for a second visit, 23 a third, 14 a fourth, 11 a fifth and 8 a sixth. The chance of returning rises from 40% to 56%, 62%, 76% and 72%.](../docs/visit_ladder.svg)
+
+| Step | Rule of thumb (no published source) | This store (measured) |
+|---|---:|---:|
+| 1st visit → 2nd | ~40% | **40%** |
+| 2nd → 3rd | ~42% | **56%** |
+| 3rd → 4th | over 70% | **62%** |
+| 4th → 5th | – | **76%** |
+| 5th → 6th | – | **72%** |
+
+The idea holds: each visit makes the next more likely, and the first return is the biggest drop. 60 of every 100 first-time guests never come back. The store's curve rises steadily rather than jumping at visit three. These rates count only visits tied to a phone number or email, so the true rates are, if anything, higher.
+
+This is where the other findings meet. A second-visit offer sent after the first order is the obvious lever. It needs an email the store is allowed to use, and new opt-ins have been near zero since April 2026 (finding 5). The rule of thumb's own advice fits a pizzeria with a new slice program: make the incentive something free, not a discount.
+
 ### 4. A defined win-back list: lapsed regulars
 
 **18%** of known guests are regulars (2+ visits) who haven't ordered in over 180 days. They account for **31%** of all known-guest spend. That makes a specific, reachable list for a win-back campaign, if the store can message them.
@@ -95,6 +111,7 @@ This store already has its own online ordering through Toast, so the opportunity
 
 | Gap found | Owner product |
 |---|---|
+| 60% of first-time guests never return (the visit ladder) | Automated second-visit offers after a guest's first order |
 | 41% of known guests have an email but no opt-in; since the box became unticked, new opt-ins are near 0% | AI-powered email marketing, with an opt-in incentive at checkout; loyalty sign-up |
 | 18% of guests are lapsed regulars holding 31% of known-guest spend | Automated win-back campaigns; loyalty and rewards |
 | DoorDash is 28% of sales and rising as the store's own delivery shrinks, at a 20–40% take, and keeps the guest | Branded app and direct ordering to move repeat DoorDash guests to an owned channel |
