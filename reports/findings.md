@@ -70,11 +70,20 @@ After merging 200 duplicate profiles that share a phone number:
 | Email status | Share of known guests |
 |---|---:|
 | Subscribed | 15% |
-| Email on file, never asked to opt in | 41% |
+| Email on file, no opt-in recorded | 41% |
 | Unsubscribed | 9% |
 | No email | 35% |
 
-None are subscribed to SMS. The opt-in rate among new guests rose from under 10% in 2025 to **58%** in 2026 Q1, then fell to **5%** by 2026 Q3, while email capture stayed near 80%. That pattern suggests a change in how the opt-in is offered at checkout rather than in the guests. It is being checked with the store.
+None are subscribed to SMS.
+
+**One checkout setting cut new email sign-ups to almost zero.** From October 2025, when head office began running email campaigns, new guests who gave an email opted in at a steady **75–85%** a week. In the week of **April 21, 2026** that fell to near **0%**, and it has stayed under 10% in every month since, while email capture held near 80%. The checkout opt-in box is now **unticked by default** (confirmed by the store), and a box that starts unticked gets few ticks without a reason to tick it. The likely change was from ticked to unticked by default. Canada's anti-spam law (CASL) doesn't accept a pre-ticked box as consent, so the switch may well have been deliberate.
+
+The data rules out two other explanations:
+
+- **Not a bulk import.** Sign-ups before the drop came in steadily (about 3 a day, never more than 13), and every subscribed profile has a real visit.
+- **Not guests saying no.** Guests since the drop are mostly left with no preference recorded, not "unsubscribed", so they can still be asked for consent.
+
+With an unticked box, the opt-in needs an incentive, such as a discount or a free item for joining, or a loyalty program where the email is the account.
 
 ### 6. DoorDash's cost, in context
 
@@ -86,7 +95,7 @@ This store already has its own online ordering through Toast, so the opportunity
 
 | Gap found | Owner product |
 |---|---|
-| 41% of known guests have an email but were never asked to opt in; opt-in fell to 5% | AI-powered email marketing, with opt-in at checkout |
+| 41% of known guests have an email but no opt-in; since the box became unticked, new opt-ins are near 0% | AI-powered email marketing, with an opt-in incentive at checkout; loyalty sign-up |
 | 18% of guests are lapsed regulars holding 31% of known-guest spend | Automated win-back campaigns; loyalty and rewards |
 | DoorDash is 28% of sales and rising as the store's own delivery shrinks, at a 20–40% take, and keeps the guest | Branded app and direct ordering to move repeat DoorDash guests to an owned channel |
 | 74% of orders are anonymous, mostly walk-in pickup | Loyalty sign-up at pickup, which turns anonymous orders into known guests |

@@ -59,7 +59,7 @@ WHERE total_visits >= 2
 -- name: email_reach
 SELECT CASE WHEN email_pref = 'SUBSCRIBED'   THEN 'subscribed'
             WHEN email_pref = 'UNSUBSCRIBED' THEN 'unsubscribed'
-            WHEN has_email = 1               THEN 'email on file, never asked'
+            WHEN has_email = 1               THEN 'email on file, no opt-in recorded'
             ELSE 'no email' END AS status,
        COUNT(*) AS guests
 FROM known_guests

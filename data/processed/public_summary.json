@@ -54,7 +54,7 @@
     "share_of_known_guest_spend_pct": 30.8
   },
   "email_reach_pct": {
-    "email on file, never asked": 41.1,
+    "email on file, no opt-in recorded": 41.1,
     "no email": 35.3,
     "subscribed": 15.0,
     "unsubscribed": 8.5
