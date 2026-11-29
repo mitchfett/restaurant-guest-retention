@@ -1,0 +1,11 @@
+kpi,value,unit
+First-time guests who never return,60,%
+Known guests with one visit,69.8,%
+Spend from top 10% of guests,42.9,%
+Days between visits (repeat guests),109,days
+"Lapsed regulars, share of guests",18.2,%
+"Lapsed regulars, share of guest spend",30.8,%
+Guests subscribed to email,15.0,%
+"DoorDash share of sales, last 52 weeks",28.1,%
+DoorDash fees as % of all sales (low),5.6,%
+DoorDash fees as % of all sales (high),11.2,%

@@ -1,0 +1,6 @@
+days_since_last_visit,sort,share_of_guests_pct
+0-30,0,5.2
+31-90,1,8.8
+91-180,2,10.3
+181-365,3,19.4
+365+,4,56.3

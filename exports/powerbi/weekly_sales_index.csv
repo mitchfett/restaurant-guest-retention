@@ -1,0 +1,29 @@
+quarter,series,index,partial
+2023Q3,In-house sales,160,True
+2023Q3,Total sales incl. delivery apps,152,True
+2023Q4,In-house sales,109,False
+2023Q4,Total sales incl. delivery apps,113,False
+2024Q1,In-house sales,87,False
+2024Q1,Total sales incl. delivery apps,97,False
+2024Q2,In-house sales,95,False
+2024Q2,Total sales incl. delivery apps,103,False
+2024Q3,In-house sales,93,False
+2024Q3,Total sales incl. delivery apps,92,False
+2024Q4,In-house sales,101,False
+2024Q4,Total sales incl. delivery apps,100,False
+2025Q1,In-house sales,96,False
+2025Q1,Total sales incl. delivery apps,97,False
+2025Q2,In-house sales,107,False
+2025Q2,Total sales incl. delivery apps,104,False
+2025Q3,In-house sales,93,False
+2025Q3,Total sales incl. delivery apps,96,False
+2025Q4,In-house sales,106,False
+2025Q4,Total sales incl. delivery apps,105,False
+2026Q1,In-house sales,93,False
+2026Q1,Total sales incl. delivery apps,103,False
+2026Q2,In-house sales,98,False
+2026Q2,Total sales incl. delivery apps,109,False
+2026Q3,In-house sales,93,False
+2026Q3,Total sales incl. delivery apps,103,False
+2026Q4,In-house sales,108,True
+2026Q4,Total sales incl. delivery apps,113,True

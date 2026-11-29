@@ -1,0 +1,7 @@
+visit,reach_per_100,return_rate_to_this_visit_pct,rule_of_thumb_pct
+1,100.0,,
+2,40.1,40,40
+3,22.6,56,42
+4,14.1,62,70
+5,10.7,76,
+6,7.6,72,

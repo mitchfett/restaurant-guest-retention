@@ -1,0 +1,19 @@
+quarter,series,index,partial
+2024Q4,New guests per $ in-house sales,140,True
+2024Q4,New guests per in-house order,211,True
+2025Q1,New guests per $ in-house sales,114,False
+2025Q1,New guests per in-house order,119,False
+2025Q2,New guests per $ in-house sales,95,False
+2025Q2,New guests per in-house order,100,False
+2025Q3,New guests per $ in-house sales,105,False
+2025Q3,New guests per in-house order,100,False
+2025Q4,New guests per $ in-house sales,83,False
+2025Q4,New guests per in-house order,67,False
+2026Q1,New guests per $ in-house sales,90,False
+2026Q1,New guests per in-house order,64,False
+2026Q2,New guests per $ in-house sales,84,False
+2026Q2,New guests per in-house order,60,False
+2026Q3,New guests per $ in-house sales,85,False
+2026Q3,New guests per in-house order,65,False
+2026Q4,New guests per $ in-house sales,106,True
+2026Q4,New guests per in-house order,79,True

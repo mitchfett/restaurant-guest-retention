@@ -1,0 +1,12 @@
+quarter,partial,new_guests_index,email_share_pct,subscribed_share_pct,repeat_share_pct,min_months_observed
+2024Q2,True,43,36,5,46.3,28
+2024Q3,False,100,50,6,42.1,25
+2024Q4,True,85,61,9,36.7,22
+2025Q1,False,65,62,9,34.7,19
+2025Q2,False,61,65,9,28.0,16
+2025Q3,False,58,69,13,23.2,13
+2025Q4,False,52,72,39,25.8,10
+2026Q1,False,50,79,58,19.1,7
+2026Q2,False,49,81,19,15.0,4
+2026Q3,False,47,78,5,11.0,1
+2026Q4,True,37,72,4,6.7,0

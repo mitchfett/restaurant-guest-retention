@@ -1,0 +1,30 @@
+quarter,channel,channel_sort,share_pct,partial
+2024Q4,Gift card,7,0.6,True
+2024Q4,In store,0,89.2,True
+2024Q4,Phone delivery,1,10.2,True
+2025Q1,Gift card,7,0.8,False
+2025Q1,In store,0,86.2,False
+2025Q1,Phone delivery,1,13.0,False
+2025Q2,In store,0,89.5,False
+2025Q2,Phone delivery,1,10.5,False
+2025Q3,In store,0,89.8,False
+2025Q3,Phone delivery,1,10.2,False
+2025Q4,DoorDash,5,11.3,False
+2025Q4,In store,0,82.7,False
+2025Q4,Phone delivery,1,6.0,False
+2026Q1,DoorDash,5,19.5,False
+2026Q1,In store,0,67.8,False
+2026Q1,Phone delivery,1,2.7,False
+2026Q1,Online ordering,2,10.0,False
+2026Q2,DoorDash,5,20.4,False
+2026Q2,In store,0,65.4,False
+2026Q2,Phone delivery,1,1.9,False
+2026Q2,Online ordering,2,12.4,False
+2026Q3,DoorDash,5,21.2,False
+2026Q3,In store,0,62.7,False
+2026Q3,Phone delivery,1,1.9,False
+2026Q3,Online ordering,2,14.2,False
+2026Q4,DoorDash,5,21.0,True
+2026Q4,In store,0,61.3,True
+2026Q4,Phone delivery,1,1.8,True
+2026Q4,Online ordering,2,15.9,True

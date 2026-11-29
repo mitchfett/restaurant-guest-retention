@@ -49,6 +49,7 @@ python -m src.retention.ingest     # -> database/toast.db
 python -m src.retention.analyze    # -> data/processed/public_summary.json (+ a private file with dollar figures, kept local)
 python -m src.retention.chart      # -> docs/capture_vs_channels.svg
 python -m src.retention.ladder_chart  # -> docs/visit_ladder.svg
+python -m src.retention.export_bi     # -> exports/powerbi/*.csv for a Power BI dashboard (see docs/powerbi.md)
 python -m pytest
 ```
 
