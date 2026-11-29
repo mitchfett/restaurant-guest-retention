@@ -18,28 +18,28 @@
   "duplicate_profiles_merged": 200,
   "visit_distribution_pct": {
     "1": {
-      "guests": 71.5,
-      "spend": 41.1
+      "guests": 69.8,
+      "spend": 38.3
     },
     "2": {
-      "guests": 14.1,
-      "spend": 15.7
+      "guests": 14.4,
+      "spend": 15.4
     },
     "3": {
-      "guests": 5.8,
-      "spend": 9.5
+      "guests": 6.4,
+      "spend": 10.1
     },
     "4": {
-      "guests": 2.5,
-      "spend": 5.8
+      "guests": 2.7,
+      "spend": 6.2
     },
     "5+": {
-      "guests": 6.1,
-      "spend": 27.9
+      "guests": 6.7,
+      "spend": 30.1
     }
   },
-  "spend_share_top_10pct_guests": 42.1,
-  "spend_share_top_20pct_guests": 57.4,
+  "spend_share_top_10pct_guests": 42.9,
+  "spend_share_top_20pct_guests": 58.3,
   "avg_days_between_visits_repeat_guests": 109,
   "recency_pct": {
     "0-30": 5.2,

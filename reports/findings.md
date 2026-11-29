@@ -42,13 +42,15 @@ The orders the store *can* identify are its larger ones. A known guest's average
 
 Online ordering now captures email for about **80%** of new guests (up from about 65% in 2025). But non-DoorDash orders rose about a third from 2025 Q4 while the number of new known guests stayed flat, so the share of new business the store can reach again fell by about a third. Phone delivery fell as online ordering grew (likely the same guests switching, which this data can't confirm), so those guests stay identified. The extra orders came mostly through walk-in pickup, where guests aren't identified. DoorDash isn't new growth: it has run since 2023 and is about 20% of payments now that it is recorded, and its guests stay with DoorDash.
 
-### 3. Most known guests order once, and a few carry the revenue
+### 3. Most identified guests order once, and a few carry the revenue
+
+These figures cover only guests with a phone number or email on file, about 1 in 4 orders. A visit counts only when the order is tied to that profile, so a regular who orders online once and then walks in without giving a number shows as a one-visit guest. Repeat rates here are a floor, not the store's true repeat rate.
 
 After merging 200 duplicate profiles that share a phone number:
 
-- **70%** of known guests have one visit; **30%** came back; **7%** have five or more.
-- The top **10%** of guests account for **42%** of known-guest spend, and the top **20%** for **57%**.
-- Guests with five or more visits are 6% of profiles and 28% of spend.
+- **70%** of identified guests have one visit; **30%** came back; **7%** have five or more.
+- The top **10%** of identified guests account for **43%** of their spend, and the top **20%** for **58%**.
+- Guests with five or more visits are 7% of identified guests and 30% of their spend.
 - Repeat guests come back about every **109 days** on average, so Toast's default "lapsed after 30 days" overstates churn for a pizzeria. This report uses 180 days.
 
 ### 4. A defined win-back list: lapsed regulars

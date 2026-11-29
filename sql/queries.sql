@@ -20,17 +20,18 @@ SELECT COUNT(*) AS people,
 FROM people;
 
 -- name: visit_distribution
-SELECT CASE WHEN total_visits >= 5 THEN '5+' ELSE CAST(total_visits AS TEXT) END AS visits,
-       COUNT(*) AS guests, SUM(lifetime_spend) AS spend
-FROM known_guests
+-- Per person (duplicate profiles merged), like the shares in "merged".
+SELECT CASE WHEN visits >= 5 THEN '5+' ELSE CAST(visits AS TEXT) END AS visits,
+       COUNT(*) AS guests, SUM(spend) AS spend
+FROM people
 GROUP BY 1
 ORDER BY 1;
 
 -- name: spend_deciles
--- How concentrated spend is: decile 1 = the top 10% of guests by lifetime spend.
+-- How concentrated spend is: decile 1 = the top 10% of people (duplicate profiles merged) by lifetime spend.
 WITH ranked AS (
-    SELECT lifetime_spend AS spend, NTILE(10) OVER (ORDER BY lifetime_spend DESC) AS decile
-    FROM known_guests
+    SELECT spend, NTILE(10) OVER (ORDER BY spend DESC) AS decile
+    FROM people
 )
 SELECT decile, SUM(spend) AS spend FROM ranked GROUP BY decile ORDER BY decile;
 

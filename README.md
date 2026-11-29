@@ -12,7 +12,7 @@ Part of a series: [Project 1 + 2: Restaurant Prospect Intelligence](https://gith
 
 1. **About 1 in 4 orders (26%) comes from a guest the store can identify.** Those are its larger orders: a known guest's visit is 1.8× the average order. Walk-in pickup, the biggest channel, is almost entirely anonymous.
 2. **Order growth came through walk-in pickup, where the guest is anonymous.** Non-DoorDash orders rose about a third from late 2025 while new known guests stayed flat, so new known guests per 100 non-DoorDash orders fell from about 17 to about 11. Toast online ordering captures email for about 80% of new guests, but it mostly replaced phone delivery. DoorDash, which the store has used since 2023, is about 20% of payments once it is recorded in Toast (from Q4 2025), and keeps those guests.
-3. **70% of known guests order once.** The top 20% of guests account for 57% of known-guest spend. Repeat guests return about every 109 days, so the POS's default "lapsed after 30 days" overstates churn for a pizzeria.
+3. **70% of identified guests order once.** This counts only visits tied to a phone number or email, so the true repeat rate is higher. The top 20% of identified guests account for 58% of their spend. Repeat guests return about every 109 days, so the POS's default "lapsed after 30 days" overstates churn for a pizzeria.
 4. **Lapsed regulars are a ready-made win-back list.** They are 18% of known guests and 31% of known-guest spend.
 5. **Only 15% of known guests can be emailed.** 41% gave an email but were never asked to opt in, and the opt-in rate among new guests fell from 58% to 5% within 2026 while email capture held at about 80%.
 6. **DoorDash fees equal 5–11% of total store sales,** at the owner-reported 20–40% total take.

@@ -77,7 +77,7 @@ def run(conn: sqlite3.Connection) -> tuple[dict, dict]:
         "repeat_share_pct": round(100 * m["repeat_share"], 1),
         "five_plus_share_pct": round(100 * m["five_plus_share"], 1),
         "duplicate_profiles_merged": total_guests - m["people"],
-        "visit_distribution_pct": {x["visits"]: {"guests": pct(x["guests"], total_guests), "spend": pct(x["spend"], spend)}
+        "visit_distribution_pct": {x["visits"]: {"guests": pct(x["guests"], m["people"]), "spend": pct(x["spend"], spend)}
                                    for x in r["visit_distribution"]},
         "spend_share_top_10pct_guests": pct(r["spend_deciles"][0]["spend"], spend),
         "spend_share_top_20pct_guests": pct(r["spend_deciles"][0]["spend"] + r["spend_deciles"][1]["spend"], spend),
