@@ -7,7 +7,8 @@ def test_export_is_public_shares_only(tmp_path):
     t = tables(json.loads(SRC.read_text(encoding="utf-8")))
     paths = write(t, tmp_path)
     assert {p.stem for p in paths} >= {"dim_quarter", "sales_share_by_channel", "visit_ladder", "kpis"}
-    text = " ".join(p.read_text(encoding="utf-8") for p in paths).lower()
+    text = " ".join(p.read_text(encoding="utf-8") for p in paths if p.suffix == ".csv").lower()
+    assert (tmp_path / "powerbi.xlsx").exists()
     for banned in ("@", "phone_hash", "email_hash", "wage", "lifetime_spend"):
         assert banned not in text
 

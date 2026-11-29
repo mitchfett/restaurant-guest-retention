@@ -8,9 +8,20 @@ python -m src.retention.export_bi
 
 Keep the `.pbix` file local and put screenshots in `docs/`. **Never use "Publish to web"**: it makes the report public.
 
+## Private dollar version (owner only)
+
+```
+python -m src.retention.export_bi --private   # -> data/raw/private_powerbi/weekly_sales_private.xlsx
+```
+
+This file holds weekly sales in dollars from the store's ledger, so it stays under `data/raw/`, which git ignores. Open it only in Power BI Desktop on your own computer. Don't upload it to a school or work account, and don't commit or share it.
+
+- **Weekly sales vs target:** build a stacked area chart from the `weekly_sales_by_channel` sheet, with `week_start` on the X-axis, `sales` as the values and `channel` as the legend. Then add a line chart of `weekly_sales[weekly_target]`, or use the analytics pane's constant line at 9,900.
+- **Weeks below target:** `COUNTROWS ( FILTER ( weekly_sales, weekly_sales[total] < weekly_sales[weekly_target] ) )`.
+
 ## 1. Load and model
 
-1. Open Power BI Desktop (free on Windows) and choose **Get data → Text/CSV**. Load every file in `exports/powerbi/`.
+1. Open Power BI Desktop (free on Windows) and choose **Get data → Excel workbook**. Pick `exports/powerbi/powerbi.xlsx`, tick every sheet in the Navigator, then click **Transform Data**. The CSVs hold the same tables for other tools; Power BI's Text/CSV option loads only one file at a time.
 2. In Power Query, check the column types:
    - `quarter`, `channel`, `series`, `kpi` and `status` are Text.
    - `partial` is True/False.

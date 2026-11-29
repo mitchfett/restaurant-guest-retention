@@ -122,9 +122,69 @@ def write(t: dict[str, list[dict]], out: Path = OUT) -> list[Path]:
             w.writeheader()
             w.writerows(rows)
         paths.append(p)
+    paths.append(write_workbook(t, out / "powerbi.xlsx"))
     return paths
 
 
+def write_workbook(t: dict[str, list[dict]], path: Path) -> Path:
+    """Same tables, one sheet each, so Power BI's Excel connector can load them all in one step."""
+    from openpyxl import Workbook
+
+    wb = Workbook()
+    wb.remove(wb.active)
+    for name, rows in t.items():
+        ws = wb.create_sheet(name[:31])
+        cols = list(dict.fromkeys(k for r in rows for k in r))
+        ws.append(cols)
+        for r in rows:
+            ws.append([r.get(c) for c in cols])
+    wb.save(path)
+    return path
+
+
+PRIVATE_OUT = ROOT / "data" / "raw" / "private_powerbi" / "weekly_sales_private.xlsx"  # git-ignored
+WEEKLY_TARGET = 9900  # current weekly sales target; edit the column in Power BI if it changed over time
+
+
+def write_private(db: Path | None = None, path: Path = PRIVATE_OUT) -> Path:
+    """Weekly sales in dollars from the store's ledger, for the owner's own use only.
+
+    Writes under data/raw/ (git-ignored). Never publish, commit or upload this file to a shared workspace.
+    """
+    import sqlite3
+
+    from openpyxl import Workbook
+
+    from .ingest import DB
+
+    con = sqlite3.connect(db or DB)
+    rows = con.execute("SELECT week_start, in_house, doordash, uber FROM sales_weekly ORDER BY week_start").fetchall()
+    con.close()
+
+    wb = Workbook()
+    wide = wb.active
+    wide.title = "weekly_sales"
+    wide.append(["week_start", "in_house", "doordash", "uber_eats", "total", "weekly_target", "apps_share_pct"])
+    long = wb.create_sheet("weekly_sales_by_channel")
+    long.append(["week_start", "channel", "sales"])
+    from datetime import date
+    for wk, ih, dd, ub in rows:
+        d = date.fromisoformat(wk)
+        total = ih + dd + ub
+        wide.append([d, round(ih, 2), round(dd, 2), round(ub, 2), round(total, 2), WEEKLY_TARGET,
+                     round(100 * (dd + ub) / total, 1) if total else None])
+        for ch, v in (("In-house", ih), ("DoorDash", dd), ("Uber Eats", ub)):
+            long.append([d, ch, round(v, 2)])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
+    return path
+
+
 if __name__ == "__main__":
-    for p in write(tables(json.loads(SRC.read_text(encoding="utf-8")))):
-        print(p.relative_to(ROOT))
+    import sys
+
+    if "--private" in sys.argv:
+        print(write_private().relative_to(ROOT), "(private: dollar figures, keep local)")
+    else:
+        for p in write(tables(json.loads(SRC.read_text(encoding="utf-8")))):
+            print(p.relative_to(ROOT))
