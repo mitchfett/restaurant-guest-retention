@@ -111,3 +111,34 @@ SELECT SUM(amount) AS total,
        COUNT(*) AS payments
 FROM payments
 WHERE order_day > date(:as_of, '-12 months');
+
+-- name: ledger_quarterly
+-- Sales by channel from the store's own ledger, every quarter since opening.
+SELECT quarter, COUNT(*) AS weeks,
+       SUM(in_house) AS in_house, SUM(uber) AS uber, SUM(doordash) AS doordash, SUM(total) AS total
+FROM ledger_q
+GROUP BY quarter
+ORDER BY quarter;
+
+-- name: in_house_split
+-- How in-house payments split between walk-in/pickup, phone delivery and own online ordering (Toast).
+SELECT quarter, channel, SUM(amount) AS amount
+FROM payments_q
+WHERE channel IN ('in_store', 'own_delivery_phone', 'own_online')
+GROUP BY quarter, channel;
+
+-- name: capture_vs_sales
+-- New identifiable guests against in-house sales (ledger), not just order counts: a run of
+-- small tickets raises the order count without adding much business.
+WITH new_guests AS (
+    SELECT first_quarter AS quarter, COUNT(*) AS n FROM known_guests GROUP BY first_quarter
+)
+SELECT l.quarter, g.n AS new_guests, SUM(l.in_house) AS in_house, 1000.0 * g.n / SUM(l.in_house) AS per_1000
+FROM ledger_q l JOIN new_guests g USING (quarter)
+GROUP BY l.quarter
+ORDER BY l.quarter;
+
+-- name: ledger_last_52w
+SELECT SUM(doordash) AS doordash, SUM(total) AS total
+FROM ledger_q
+WHERE week_start > date(:as_of, '-364 days');

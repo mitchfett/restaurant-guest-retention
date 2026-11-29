@@ -24,3 +24,11 @@ CREATE VIEW payments_q AS
 SELECT *,
        substr(order_day, 1, 4) || 'Q' || ((CAST(substr(order_day, 6, 2) AS INT) + 2) / 3) AS quarter
 FROM payments;
+
+-- The store's weekly ledger, by quarter of the week's start. Covers DoorDash before Toast did.
+DROP VIEW IF EXISTS ledger_q;
+CREATE VIEW ledger_q AS
+SELECT *,
+       substr(week_start, 1, 4) || 'Q' || ((CAST(substr(week_start, 6, 2) AS INT) + 2) / 3) AS quarter,
+       in_house + uber + doordash AS total
+FROM sales_weekly;

@@ -19,6 +19,8 @@ from .ingest import DB, RAW, ROOT
 AS_OF = "2026-11-28"          # guest list export date
 LAPSED_DAYS = 180              # about two typical repeat gaps (see repeat_gap_days)
 PARTIAL_QUARTERS = {"2024Q2", "2024Q4", "2026Q4"}  # quarters with partial order or payment data
+LEDGER_PARTIAL = {"2023Q3", "2026Q4"}               # opening weeks; current quarter
+BASE_QUARTERS = ("2025Q2", "2025Q3")                # index base: full quarters before DoorDash and online ordering joined Toast
 DD_TAKE = (0.20, 0.40)         # owner-reported DoorDash take: ~20% commission, up to ~40% with fees and marketing
 
 SQL_DIR = ROOT / "sql"
@@ -50,6 +52,7 @@ def run(conn: sqlite3.Connection) -> tuple[dict, dict]:
     in_store = next(x["avg_payment"] for x in r["ticket_2026"] if x["channel"] == "in_store")
     lap = r["lapsed_regulars"][0]
     l12 = r["last_12m"][0]
+    l52 = r["ledger_last_52w"][0]
     total_guests = kg["guests"]
     full = [x for x in r["cohorts"] if x["quarter"] not in PARTIAL_QUARTERS] or r["cohorts"]
     base_cohort = full[0]["new_guests"]  # index new-guest counts to the first full quarter
@@ -60,6 +63,32 @@ def run(conn: sqlite3.Connection) -> tuple[dict, dict]:
         mix.setdefault(x["quarter"], {})[x["channel"]] = x
     channel_share = {q: {ch: pct(v["payments"], sum(y["payments"] for y in d.values())) for ch, v in d.items()}
                      for q, d in mix.items()}
+
+    # ---- the store's ledger: sales by channel every quarter, DoorDash included from the start
+    split = {}
+    for x in r["in_house_split"]:
+        split.setdefault(x["quarter"], {})[x["channel"]] = x["amount"]
+    sales_share = {}
+    for x in r["ledger_quarterly"]:
+        q, t = x["quarter"], x["total"]
+        row = {"doordash": pct(x["doordash"], t), "uber": pct(x["uber"], t)}
+        if q in split and q not in PARTIAL_QUARTERS:  # split in-house sales the way Toast payments split
+            s = sum(split[q].values())
+            row.update({ch: pct(x["in_house"] * v / s, t) for ch, v in split[q].items()})
+        else:
+            row["in_house"] = pct(x["in_house"], t)
+        sales_share[q] = row
+    weekly = {x["quarter"]: (x["in_house"] / x["weeks"], x["total"] / x["weeks"]) for x in r["ledger_quarterly"]}
+    per_order = {x["quarter"]: x["new_guests_per_100"] for x in r["capture_by_quarter"]}
+    per_sales = {x["quarter"]: x["per_1000"] for x in r["capture_vs_sales"]}
+
+    def base(values: dict, f=lambda v: v) -> float:
+        """Average over BASE_QUARTERS, or the earliest quarter when the data doesn't reach them."""
+        qs = [q for q in BASE_QUARTERS if q in values] or sorted(values)[:1]
+        return sum(f(values[q]) for q in qs) / len(qs) if qs else 1.0
+
+    base_ih, base_tot = base(weekly, lambda v: v[0]) or 1.0, base(weekly, lambda v: v[1]) or 1.0
+    b_o, b_s = base(per_order) or 1.0, base(per_sales) or 1.0
 
     public = {
         "as_of": AS_OF,
@@ -101,10 +130,25 @@ def run(conn: sqlite3.Connection) -> tuple[dict, dict]:
                               "share_of_payments_pct": pct(l12["dd_payments"], l12["payments"]),
                               "fees_as_pct_of_all_sales": [round(t * 100 * l12["doordash"] / l12["total"], 1) for t in DD_TAKE],
                               "take_rates_assumed": list(DD_TAKE)},
+        "ledger_note": "From the store's own weekly sales ledger (net sales). Uber Eats ran until mid-2024; DoorDash from "
+                       "December 2023, on a separate tablet until it was connected to Toast in October 2025. In-house sales "
+                       "are split by channel in the same proportions as Toast payments.",
+        "sales_share_by_quarter_pct": {q: {"partial": q in LEDGER_PARTIAL, **v} for q, v in sales_share.items()},
+        "weekly_sales_index": {q: {"partial": q in LEDGER_PARTIAL, "in_house": round(100 * ih / base_ih),
+                                   "total": round(100 * tot / base_tot)} for q, (ih, tot) in weekly.items()},
+        "capture_index": {"base": "average of " + " and ".join(BASE_QUARTERS) + " = 100",
+                          "by_quarter": {q: {"partial": q in PARTIAL_QUARTERS,
+                                             "per_in_house_order": round(100 * per_order[q] / b_o),
+                                             "per_in_house_sales": round(100 * per_sales[q] / b_s)}
+                                         for q in per_sales if q in per_order}},
+        "doordash_last_52w_ledger": None if not l52["total"] else {"share_of_sales_pct": pct(l52["doordash"], l52["total"]),
+                                     "fees_as_pct_of_all_sales": [round(t * 100 * l52["doordash"] / l52["total"], 1)
+                                                                  for t in DD_TAKE]},
     }
     private = {"public": public, "raw": r,
                "lapsed_regulars_spend": lap["spend"], "lapsed_regulars": lap["guests"],
                "doordash_fees_last_12m": [round(t * l12["doordash"]) for t in DD_TAKE],
+               "doordash_fees_last_52w_ledger": [round(t * (l52["doordash"] or 0)) for t in DD_TAKE],
                "one_more_order_from_10pct_of_lapsed_regulars": round(0.10 * lap["guests"] * lap["spend_per_visit"])}
     return public, private
 

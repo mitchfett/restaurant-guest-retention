@@ -9,6 +9,7 @@
 | Sales summary, by day | May 2024 – Nov 2026 (every order) | Total orders and net sales |
 | Payment details | Nov 2024 – Nov 2026 (one row per payment) | Channel mix: in store, phone delivery, own online ordering, DoorDash |
 | Guestbook | All guest profiles as of 2026-11-28 | First and last visit, visit count, lifetime spend, email status |
+| Store's weekly sales ledger | Aug 2023 – Nov 2026 (every week since opening) | In-house, Uber Eats and DoorDash sales, including DoorDash before it was connected to Toast |
 
 Code: `python -m src.retention.ingest` then `python -m src.retention.analyze` (queries in `sql/`). Names, card digits and card brand are never loaded; phone and email are stored only as salted hashes. Output: `data/processed/public_summary.json`.
 
@@ -27,20 +28,26 @@ The orders the store *can* identify are its larger ones. A known guest's average
 | DoorDash | 1.9 | No: DoorDash keeps the guest |
 | In store / pickup | 1.0 | Usually not |
 
-### 2. Order growth came through walk-in pickup, where the guest is anonymous
+### 2. DoorDash grew, in-house sales didn't, and online ordering mostly moved existing business
 
-| Quarter | DoorDash | In store | Phone delivery | Own online | New known guests per 100 non-DoorDash orders |
-|---|---:|---:|---:|---:|---:|
-| 2025 Q2 | – | 90% | 10% | – | 17.1 |
-| 2025 Q3 | – | 90% | 10% | – | 17.0 |
-| 2025 Q4 | 11% | 83% | 6% | – | 11.4 |
-| 2026 Q1 | 20% | 68% | 3% | 10% | 10.9 |
-| 2026 Q2 | 20% | 65% | 2% | 12% | 10.3 |
-| 2026 Q3 | 21% | 63% | 2% | 14% | 11.1 |
+| Quarter | DoorDash | Walk-in / pickup | Phone delivery | Own online | In-house weekly sales (index) | New known guests per $ in-house (index) | per in-house order (index) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2025 Q1 | 24% | 60% | 17% | – | 96 | 114 | 119 |
+| 2025 Q2 | 20% | 64% | 16% | – | 107 | 95 | 100 |
+| 2025 Q3 | 25% | 60% | 16% | – | 93 | 105 | 100 |
+| 2025 Q4 | 21% | 62% | 17% | – | 106 | 83 | 67 |
+| 2026 Q1 | 29% | 47% | 6% | 17% | 93 | 90 | 64 |
+| 2026 Q2 | 30% | 44% | 5% | 21% | 98 | 84 | 60 |
+| 2026 Q3 | 30% | 44% | 5% | 22% | 93 | 85 | 65 |
 
-*Share of payments recorded in Toast, by channel. The store has used DoorDash since 2023; its orders appear in Toast only from October 2025, when the DoorDash integration went live (before that they came through a separate tablet). So "–" for DoorDash means not recorded, not zero, and earlier in-store shares are overstated. Toast online ordering launched in January 2026. The last column excludes DoorDash, so it compares like with like across the whole period.*
+*Share of net sales by channel. DoorDash and in-house totals come from the store's own weekly sales ledger, which matches Toast week by week; in-house sales are split by channel in the same proportions as Toast payments. Indexes: average of 2025 Q2 and Q3 = 100. Toast online ordering launched in January 2026.*
 
-Online ordering now captures email for about **80%** of new guests (up from about 65% in 2025). But non-DoorDash orders rose about a third from 2025 Q4 while the number of new known guests stayed flat, so the share of new business the store can reach again fell by about a third. Phone delivery fell as online ordering grew (likely the same guests switching, which this data can't confirm), so those guests stay identified. The extra orders came mostly through walk-in pickup, where guests aren't identified. DoorDash isn't new growth: it has run since 2023 and is about 20% of payments now that it is recorded, and its guests stay with DoorDash.
+- **Delivery apps have been 20–30% of sales since the store opened:** Uber Eats first, then DoorDash from December 2023. DoorDash ran on a separate tablet until it was connected to Toast in October 2025, so the ledger, not Toast, is the record before then.
+- **DoorDash's share rose from about 22% in 2025 to about 30% in 2026.** Total weekly sales were about 5% higher in 2026 than in mid-2025, and that growth came through DoorDash. In-house weekly sales stayed flat (index 93–107).
+- **Own online ordering reached 22% of sales within three quarters,** while phone delivery fell from about 16% to 5% and walk-in/pickup from about 60% to 44%. With in-house sales flat, online ordering mostly moved existing business (phone delivery and phoned-in pickup) to a channel that identifies the guest. That it was the same guests switching is likely but can't be confirmed from this data.
+- **New identifiable guests per dollar of in-house sales fell about 15%** (index 85), even though online ordering captures email for about **80%** of new guests (up from about 65% in 2025). Counted per in-house order the drop looks like 35%, but that is mostly a jump in small tickets from October 2025: in-house payments rose about a third while in-house sales stayed flat. Per dollar is the fairer measure.
+
+Taken together: more of the store's business now goes through DoorDash, where it gains no guests, and the in-house side gains fewer new reachable guests per dollar than before.
 
 ### 3. Most identified guests order once, and a few carry the revenue
 
@@ -70,7 +77,7 @@ None are subscribed to SMS. The opt-in rate among new guests rose from under 10%
 
 ### 6. DoorDash's cost, in context
 
-Over the last 12 months DoorDash was **20%** of payments and **27%** of sales. At the owner-reported take of 20% commission, up to about 40% with fees and marketing, DoorDash fees equal **5–11% of the store's total sales**.
+Over the last 52 weeks DoorDash was **28%** of the store's sales (ledger; Toast payments give 27% for the last 12 months) and **20%** of payments. At the owner-reported take of 20% commission, up to about 40% with fees and marketing, DoorDash fees equal **6–11% of the store's total sales**. DoorDash's share has risen from about 22% in 2025 to about 30% in 2026.
 
 ## What this means for Owner.com
 
@@ -80,7 +87,7 @@ This store already has its own online ordering through Toast, so the opportunity
 |---|---|
 | 41% of known guests have an email but were never asked to opt in; opt-in fell to 5% | AI-powered email marketing, with opt-in at checkout |
 | 18% of guests are lapsed regulars holding 31% of known-guest spend | Automated win-back campaigns; loyalty and rewards |
-| DoorDash is 27% of sales at a 20–40% take, and keeps the guest | Branded app and direct ordering to move repeat DoorDash guests to an owned channel |
+| DoorDash is 28% of sales and rising, at a 20–40% take, and keeps the guest | Branded app and direct ordering to move repeat DoorDash guests to an owned channel |
 | 74% of orders are anonymous, mostly walk-in pickup | Loyalty sign-up at pickup, which turns anonymous orders into known guests |
 
 **Caution:** this is one store. It shows what the data looks like and which questions to ask a prospect, not what every restaurant would see. SMS marketing is not yet available from Owner in Canada.
@@ -89,5 +96,6 @@ This store already has its own online ordering through Toast, so the opportunity
 
 - **No order-level guest history.** The Guestbook gives first visit, last visit and visit count, not each visit's date. Cohort repeat rates are right-censored, so newer cohorts look worse partly because they've had less time. Compare cohorts of similar age.
 - **Spend definitions differ.** Toast's lifetime spend may include tax and tip; order totals are net sales. Ratios between the two are approximate.
-- **Coverage changes over time.** The store has used DoorDash since 2023, but its orders appear in Toast only from October 2025, when the integration went live. Before that, channel shares leave DoorDash out and the identified share of orders is slightly overstated; the capture rate excludes DoorDash and is unaffected. Some 2025 walk-in pickups were rung up as "Dine In".
+- **Coverage changes over time.** The store has used DoorDash since December 2023, but its orders appear in Toast only from October 2025. The store's weekly ledger covers DoorDash sales before then (sales, not order counts), so channel shares use the ledger; the identified share of orders (finding 1) still uses Toast's order count and is slightly high before October 2025. Some 2025 walk-in pickups were rung up as "Dine In".
+- **Unexplained jump in small tickets.** From October 2025 in-house payments rose about a third with no rise in in-house sales. That's why capture is measured per dollar as well as per order.
 - **Guest profiles depend on staff habits** (whether a phone number is taken at pickup), so capture rates partly measure process, not guests.

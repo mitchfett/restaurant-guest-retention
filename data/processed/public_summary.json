@@ -273,5 +273,231 @@
       0.2,
       0.4
     ]
+  },
+  "ledger_note": "From the store's own weekly sales ledger (net sales). Uber Eats ran until mid-2024; DoorDash from December 2023, on a separate tablet until it was connected to Toast in October 2025. In-house sales are split by channel in the same proportions as Toast payments.",
+  "sales_share_by_quarter_pct": {
+    "2023Q3": {
+      "partial": true,
+      "doordash": 0.0,
+      "uber": 17.9,
+      "in_house": 82.1
+    },
+    "2023Q4": {
+      "partial": false,
+      "doordash": 0.2,
+      "uber": 24.6,
+      "in_house": 75.2
+    },
+    "2024Q1": {
+      "partial": false,
+      "doordash": 9.1,
+      "uber": 20.8,
+      "in_house": 70.1
+    },
+    "2024Q2": {
+      "partial": false,
+      "doordash": 13.8,
+      "uber": 14.8,
+      "in_house": 71.4
+    },
+    "2024Q3": {
+      "partial": false,
+      "doordash": 19.7,
+      "uber": 1.3,
+      "in_house": 79.0
+    },
+    "2024Q4": {
+      "partial": false,
+      "doordash": 20.5,
+      "uber": 0.0,
+      "in_house": 79.5
+    },
+    "2025Q1": {
+      "partial": false,
+      "doordash": 23.5,
+      "uber": 0.0,
+      "in_store": 59.5,
+      "own_delivery_phone": 17.0
+    },
+    "2025Q2": {
+      "partial": false,
+      "doordash": 19.7,
+      "uber": 0.0,
+      "in_store": 64.3,
+      "own_delivery_phone": 16.0
+    },
+    "2025Q3": {
+      "partial": false,
+      "doordash": 24.5,
+      "uber": 0.0,
+      "in_store": 59.9,
+      "own_delivery_phone": 15.7
+    },
+    "2025Q4": {
+      "partial": false,
+      "doordash": 21.2,
+      "uber": 0.0,
+      "in_store": 61.9,
+      "own_delivery_phone": 17.0
+    },
+    "2026Q1": {
+      "partial": false,
+      "doordash": 29.3,
+      "uber": 0.0,
+      "in_store": 47.3,
+      "own_delivery_phone": 6.1,
+      "own_online": 17.2
+    },
+    "2026Q2": {
+      "partial": false,
+      "doordash": 29.5,
+      "uber": 0.0,
+      "in_store": 44.3,
+      "own_delivery_phone": 5.4,
+      "own_online": 20.8
+    },
+    "2026Q3": {
+      "partial": false,
+      "doordash": 29.5,
+      "uber": 0.0,
+      "in_store": 43.5,
+      "own_delivery_phone": 4.7,
+      "own_online": 22.4
+    },
+    "2026Q4": {
+      "partial": true,
+      "doordash": 25.8,
+      "uber": 0.0,
+      "in_house": 74.2
+    }
+  },
+  "weekly_sales_index": {
+    "2023Q3": {
+      "partial": true,
+      "in_house": 160,
+      "total": 152
+    },
+    "2023Q4": {
+      "partial": false,
+      "in_house": 109,
+      "total": 113
+    },
+    "2024Q1": {
+      "partial": false,
+      "in_house": 87,
+      "total": 97
+    },
+    "2024Q2": {
+      "partial": false,
+      "in_house": 95,
+      "total": 103
+    },
+    "2024Q3": {
+      "partial": false,
+      "in_house": 93,
+      "total": 92
+    },
+    "2024Q4": {
+      "partial": false,
+      "in_house": 101,
+      "total": 100
+    },
+    "2025Q1": {
+      "partial": false,
+      "in_house": 96,
+      "total": 97
+    },
+    "2025Q2": {
+      "partial": false,
+      "in_house": 107,
+      "total": 104
+    },
+    "2025Q3": {
+      "partial": false,
+      "in_house": 93,
+      "total": 96
+    },
+    "2025Q4": {
+      "partial": false,
+      "in_house": 106,
+      "total": 105
+    },
+    "2026Q1": {
+      "partial": false,
+      "in_house": 93,
+      "total": 103
+    },
+    "2026Q2": {
+      "partial": false,
+      "in_house": 98,
+      "total": 109
+    },
+    "2026Q3": {
+      "partial": false,
+      "in_house": 93,
+      "total": 103
+    },
+    "2026Q4": {
+      "partial": true,
+      "in_house": 108,
+      "total": 113
+    }
+  },
+  "capture_index": {
+    "base": "average of 2025Q2 and 2025Q3 = 100",
+    "by_quarter": {
+      "2024Q4": {
+        "partial": true,
+        "per_in_house_order": 211,
+        "per_in_house_sales": 140
+      },
+      "2025Q1": {
+        "partial": false,
+        "per_in_house_order": 119,
+        "per_in_house_sales": 114
+      },
+      "2025Q2": {
+        "partial": false,
+        "per_in_house_order": 100,
+        "per_in_house_sales": 95
+      },
+      "2025Q3": {
+        "partial": false,
+        "per_in_house_order": 100,
+        "per_in_house_sales": 105
+      },
+      "2025Q4": {
+        "partial": false,
+        "per_in_house_order": 67,
+        "per_in_house_sales": 83
+      },
+      "2026Q1": {
+        "partial": false,
+        "per_in_house_order": 64,
+        "per_in_house_sales": 90
+      },
+      "2026Q2": {
+        "partial": false,
+        "per_in_house_order": 60,
+        "per_in_house_sales": 84
+      },
+      "2026Q3": {
+        "partial": false,
+        "per_in_house_order": 65,
+        "per_in_house_sales": 85
+      },
+      "2026Q4": {
+        "partial": true,
+        "per_in_house_order": 79,
+        "per_in_house_sales": 106
+      }
+    }
+  },
+  "doordash_last_52w_ledger": {
+    "share_of_sales_pct": 28.1,
+    "fees_as_pct_of_all_sales": [
+      5.6,
+      11.2
+    ]
   }
 }

@@ -4,6 +4,7 @@ Reads, from data/raw/toast/ (git-ignored):
   PaymentDetails_*.csv      one row per payment, every order including walk-ins
   SalesSummary_*.zip        Toast's sales summary; we keep "Sales by day.csv"
   guest-list*.zip / *.csv   Toast Guestbook export: one row per known guest
+and, from data/raw/ledger/, the store's weekly sales ledger (see ledger.py), if present.
 
 What is kept and what is dropped:
   - Names, card last-4 digits and card brand are never loaded.
@@ -63,6 +64,12 @@ CREATE TABLE IF NOT EXISTS guests (
     avg_tip_pct     REAL,
     last_dining     TEXT,
     dining_behaviors TEXT
+);
+CREATE TABLE IF NOT EXISTS sales_weekly (  -- the store's own ledger; covers DoorDash before Toast did
+    week_start TEXT PRIMARY KEY,
+    in_house   REAL,
+    uber       REAL,
+    doordash   REAL
 );
 CREATE TABLE IF NOT EXISTS load_log (file TEXT PRIMARY KEY, rows INTEGER, loaded_at TEXT);
 """
@@ -165,6 +172,9 @@ def load(conn: sqlite3.Connection, raw: Path = RAW) -> dict[str, int]:
             name = next(n for n in z.namelist() if n.endswith(".csv"))
             log(guest_files[-1].name, guest_rows(text(z.read(name)), key),
                 "INSERT OR REPLACE INTO guests VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    for f in sorted((raw.parent / "ledger").glob("*.xlsx")):
+        from .ledger import ledger_rows
+        log(f.name, ledger_rows(f), "INSERT OR REPLACE INTO sales_weekly VALUES (?,?,?,?)")
     conn.commit()
     return counts
 
@@ -174,5 +184,5 @@ if __name__ == "__main__":
     with sqlite3.connect(DB) as c:
         for name, n in load(c).items():
             print(f"{n:>6}  {name}")
-        for t in ("payments", "sales_daily", "guests"):
+        for t in ("payments", "sales_daily", "guests", "sales_weekly"):
             print(f"{t}: {c.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]} rows")
