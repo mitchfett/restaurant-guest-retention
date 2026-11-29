@@ -133,7 +133,7 @@ GROUP BY 1, 2;
 
 -- name: capture_vs_sales
 -- New identifiable guests against in-house sales (ledger), not just order counts: a run of
--- small tickets raises the order count without adding much business.
+-- small tickets (by-the-slice sales from Oct 2025) raises the order count without adding much business.
 WITH new_guests AS (
     SELECT first_quarter AS quarter, COUNT(*) AS n FROM known_guests GROUP BY first_quarter
 )
