@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="445" viewBox="0 0 960 445" role="img" aria-label="Left: share of payments by channel each quarter from 2025 Q1 to 2026 Q3. In store falls from about 90% to 63% as DoorDash grows to 21% and own online ordering to 14%. Right: new identifiable guests per 100 non-DoorDash orders falls from 20.2 in 2025 Q1 to about 11 from 2025 Q4 on.">
+<rect width="960" height="445" fill="#ffffff"/>
+<style>text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;fill:#191919}.s{fill:#666666;font-size:12px}.h{font-size:15px;font-weight:650}.v{font-size:12px;font-weight:600}</style>
+<text class="h" x="20" y="30">How orders reached the store</text>
+<text class="s" x="20" y="50">Share of payments by channel</text>
+<line x1="50" x2="490" y1="350.0" y2="350.0" stroke="#e4e7ea"/>
+<text class="s" x="42" y="354.0" text-anchor="end">0%</text>
+<line x1="50" x2="490" y1="210.0" y2="210.0" stroke="#e4e7ea"/>
+<text class="s" x="42" y="214.0" text-anchor="end">50%</text>
+<line x1="50" x2="490" y1="70.0" y2="70.0" stroke="#e4e7ea"/>
+<text class="s" x="42" y="74.0" text-anchor="end">100%</text>
+<rect x="61.9" y="107.7" width="39.0" height="241.3" fill="#257de0"><title>2025Q1 · In store / pickup: 86%</title></rect>
+<rect x="61.9" y="71.0" width="39.0" height="34.7" fill="#f2a600"><title>2025Q1 · Phone delivery: 13%</title></rect>
+<text class="s" x="81.4" y="367" text-anchor="middle">Q1</text><text class="s" x="81.4" y="382" text-anchor="middle">2025</text>
+<rect x="124.8" y="100.4" width="39.0" height="248.6" fill="#257de0"><title>2025Q2 · In store / pickup: 90%</title></rect>
+<rect x="124.8" y="71.0" width="39.0" height="27.4" fill="#f2a600"><title>2025Q2 · Phone delivery: 10%</title></rect>
+<text class="s" x="144.3" y="367" text-anchor="middle">Q2</text>
+<rect x="187.7" y="99.6" width="39.0" height="249.4" fill="#257de0"><title>2025Q3 · In store / pickup: 90%</title></rect>
+<rect x="187.7" y="71.0" width="39.0" height="26.6" fill="#f2a600"><title>2025Q3 · Phone delivery: 10%</title></rect>
+<text class="s" x="207.1" y="367" text-anchor="middle">Q3</text>
+<rect x="250.5" y="119.4" width="39.0" height="229.6" fill="#257de0"><title>2025Q4 · In store / pickup: 83%</title></rect>
+<rect x="250.5" y="102.6" width="39.0" height="14.8" fill="#f2a600"><title>2025Q4 · Phone delivery: 6%</title></rect>
+<rect x="250.5" y="71.0" width="39.0" height="29.6" fill="#f47230"><title>2025Q4 · DoorDash: 11%</title></rect>
+<text class="s" x="270.0" y="367" text-anchor="middle">Q4</text>
+<rect x="313.4" y="161.2" width="39.0" height="187.8" fill="#257de0"><title>2026Q1 · In store / pickup: 68%</title></rect>
+<rect x="313.4" y="153.6" width="39.0" height="5.6" fill="#f2a600"><title>2026Q1 · Phone delivery: 3%</title></rect>
+<rect x="313.4" y="125.6" width="39.0" height="26.0" fill="#00b894"><title>2026Q1 · Own online ordering: 10%</title></rect>
+<rect x="313.4" y="71.0" width="39.0" height="52.6" fill="#f47230"><title>2026Q1 · DoorDash: 20%</title></rect>
+<text class="s" x="332.9" y="367" text-anchor="middle">Q1</text><text class="s" x="332.9" y="382" text-anchor="middle">2026</text>
+<rect x="376.2" y="168.1" width="39.0" height="180.9" fill="#257de0"><title>2026Q2 · In store / pickup: 65%</title></rect>
+<rect x="376.2" y="162.7" width="39.0" height="3.3" fill="#f2a600"><title>2026Q2 · Phone delivery: 2%</title></rect>
+<rect x="376.2" y="128.1" width="39.0" height="32.7" fill="#00b894"><title>2026Q2 · Own online ordering: 12%</title></rect>
+<rect x="376.2" y="71.0" width="39.0" height="55.1" fill="#f47230"><title>2026Q2 · DoorDash: 20%</title></rect>
+<text class="s" x="395.7" y="367" text-anchor="middle">Q2</text>
+<rect x="439.1" y="175.4" width="39.0" height="173.6" fill="#257de0"><title>2026Q3 · In store / pickup: 63%</title></rect>
+<text class="v" x="458.6" y="266.2" text-anchor="middle" style="fill:#fff">63%</text>
+<rect x="439.1" y="170.1" width="39.0" height="3.3" fill="#f2a600"><title>2026Q3 · Phone delivery: 2%</title></rect>
+<rect x="439.1" y="130.4" width="39.0" height="37.8" fill="#00b894"><title>2026Q3 · Own online ordering: 14%</title></rect>
+<text class="v" x="458.6" y="153.2" text-anchor="middle" style="fill:#fff">14%</text>
+<rect x="439.1" y="71.0" width="39.0" height="57.4" fill="#f47230"><title>2026Q3 · DoorDash: 21%</title></rect>
+<text class="v" x="458.6" y="103.7" text-anchor="middle" style="fill:#fff">21%</text>
+<text class="s" x="458.6" y="367" text-anchor="middle">Q3</text>
+<rect x="50" y="396" width="10" height="10" rx="2" fill="#257de0"/>
+<text class="s" x="65" y="405">In store / pickup</text>
+<rect x="195.2" y="396" width="10" height="10" rx="2" fill="#f2a600"/>
+<text class="s" x="210.2" y="405">Phone delivery</text>
+<rect x="320.59999999999997" y="396" width="10" height="10" rx="2" fill="#00b894"/>
+<text class="s" x="335.59999999999997" y="405">Own online ordering</text>
+<rect x="478.99999999999994" y="396" width="10" height="10" rx="2" fill="#f47230"/>
+<text class="s" x="493.99999999999994" y="405">DoorDash</text>
+<text class="h" x="560" y="30">New guests the store can reach again</text>
+<text class="s" x="560" y="50">New known guests per 100 non-DoorDash orders</text>
+<line x1="590" x2="920" y1="350.0" y2="350.0" stroke="#e4e7ea"/>
+<text class="s" x="582" y="354.0" text-anchor="end">0</text>
+<line x1="590" x2="920" y1="238.0" y2="238.0" stroke="#e4e7ea"/>
+<text class="s" x="582" y="242.0" text-anchor="end">10</text>
+<line x1="590" x2="920" y1="126.0" y2="126.0" stroke="#e4e7ea"/>
+<text class="s" x="582" y="130.0" text-anchor="end">20</text>
+<text class="s" x="613.6" y="367" text-anchor="middle">Q1</text><text class="s" x="613.6" y="382" text-anchor="middle">2025</text>
+<text class="s" x="660.7" y="367" text-anchor="middle">Q2</text>
+<text class="s" x="707.9" y="367" text-anchor="middle">Q3</text>
+<text class="s" x="755.0" y="367" text-anchor="middle">Q4</text>
+<text class="s" x="802.1" y="367" text-anchor="middle">Q1</text><text class="s" x="802.1" y="382" text-anchor="middle">2026</text>
+<text class="s" x="849.3" y="367" text-anchor="middle">Q2</text>
+<text class="s" x="896.4" y="367" text-anchor="middle">Q3</text>
+<line x1="731.4" x2="731.4" y1="66" y2="350" stroke="#666666" stroke-dasharray="3 4"/>
+<line x1="778.6" x2="778.6" y1="66" y2="350" stroke="#666666" stroke-dasharray="3 4"/>
+<text class="s" x="725.4" y="78" text-anchor="end">DoorDash joins Toast →</text>
+<text class="s" x="784.6" y="96">← Online ordering launches</text>
+<polyline points="613.6,123.8 660.7,158.5 707.9,159.6 755.0,222.3 802.1,227.9 849.3,234.6 896.4,225.7" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="613.6" cy="123.8" r="4.5" fill="#191919" stroke="#ffffff" stroke-width="2"><title>2025Q1: 20.2 per 100</title></circle>
+<circle cx="660.7" cy="158.5" r="4.5" fill="#191919" stroke="#ffffff" stroke-width="2"><title>2025Q2: 17.1 per 100</title></circle>
+<circle cx="707.9" cy="159.6" r="4.5" fill="#191919" stroke="#ffffff" stroke-width="2"><title>2025Q3: 17.0 per 100</title></circle>
+<circle cx="755.0" cy="222.3" r="4.5" fill="#191919" stroke="#ffffff" stroke-width="2"><title>2025Q4: 11.4 per 100</title></circle>
+<circle cx="802.1" cy="227.9" r="4.5" fill="#191919" stroke="#ffffff" stroke-width="2"><title>2026Q1: 10.9 per 100</title></circle>
+<circle cx="849.3" cy="234.6" r="4.5" fill="#191919" stroke="#ffffff" stroke-width="2"><title>2026Q2: 10.3 per 100</title></circle>
+<circle cx="896.4" cy="225.7" r="4.5" fill="#191919" stroke="#ffffff" stroke-width="2"><title>2026Q3: 11.1 per 100</title></circle>
+<text class="v" x="613.6" y="111.8" text-anchor="middle">20</text>
+<text class="v" x="896.4" y="213.7" text-anchor="middle">11</text>
+<text class="s" x="590" y="405">Full quarters only. Source: the store's Toast exports.</text>
+</svg>

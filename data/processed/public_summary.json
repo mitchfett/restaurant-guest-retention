@@ -1,0 +1,277 @@
+{
+  "as_of": "2026-11-28",
+  "window": {
+    "orders_from": "2024-05-06",
+    "orders_to": "2026-11-27"
+  },
+  "notes": [
+    "Known guest = a Toast guest profile, created when an order carries a phone number or email (online orders and phone delivery; walk-in pickup usually not).",
+    "Guest spend comes from Toast's lifetime-spend field and may include tax and tip; order totals are net sales.",
+    "Cohort repeat rates are right-censored: newer cohorts have had less time to return. Compare cohorts of similar age.",
+    "Quarters marked partial have incomplete order or payment data."
+  ],
+  "known_guest_share_of_orders_pct": 26.3,
+  "known_visit_ticket_vs_avg_order": 1.79,
+  "one_visit_share_pct": 69.8,
+  "repeat_share_pct": 30.2,
+  "five_plus_share_pct": 6.7,
+  "duplicate_profiles_merged": 200,
+  "visit_distribution_pct": {
+    "1": {
+      "guests": 71.5,
+      "spend": 41.1
+    },
+    "2": {
+      "guests": 14.1,
+      "spend": 15.7
+    },
+    "3": {
+      "guests": 5.8,
+      "spend": 9.5
+    },
+    "4": {
+      "guests": 2.5,
+      "spend": 5.8
+    },
+    "5+": {
+      "guests": 6.1,
+      "spend": 27.9
+    }
+  },
+  "spend_share_top_10pct_guests": 42.1,
+  "spend_share_top_20pct_guests": 57.4,
+  "avg_days_between_visits_repeat_guests": 109,
+  "recency_pct": {
+    "0-30": 5.2,
+    "181-365": 19.4,
+    "31-90": 8.8,
+    "365+": 56.3,
+    "91-180": 10.3
+  },
+  "lapsed_regulars": {
+    "definition": "2+ visits, none in the last 180 days",
+    "share_of_guests_pct": 18.2,
+    "share_of_known_guest_spend_pct": 30.8
+  },
+  "email_reach_pct": {
+    "email on file, never asked": 41.1,
+    "no email": 35.3,
+    "subscribed": 15.0,
+    "unsubscribed": 8.5
+  },
+  "cohorts": [
+    {
+      "quarter": "2024Q2",
+      "partial": true,
+      "new_guests_index": 43,
+      "email_share_pct": 36,
+      "subscribed_share_pct": 5,
+      "repeat_share_pct": 46.3,
+      "min_months_observed": 28
+    },
+    {
+      "quarter": "2024Q3",
+      "partial": false,
+      "new_guests_index": 100,
+      "email_share_pct": 50,
+      "subscribed_share_pct": 6,
+      "repeat_share_pct": 42.1,
+      "min_months_observed": 25
+    },
+    {
+      "quarter": "2024Q4",
+      "partial": true,
+      "new_guests_index": 85,
+      "email_share_pct": 61,
+      "subscribed_share_pct": 9,
+      "repeat_share_pct": 36.7,
+      "min_months_observed": 22
+    },
+    {
+      "quarter": "2025Q1",
+      "partial": false,
+      "new_guests_index": 65,
+      "email_share_pct": 62,
+      "subscribed_share_pct": 9,
+      "repeat_share_pct": 34.7,
+      "min_months_observed": 19
+    },
+    {
+      "quarter": "2025Q2",
+      "partial": false,
+      "new_guests_index": 61,
+      "email_share_pct": 65,
+      "subscribed_share_pct": 9,
+      "repeat_share_pct": 28.0,
+      "min_months_observed": 16
+    },
+    {
+      "quarter": "2025Q3",
+      "partial": false,
+      "new_guests_index": 58,
+      "email_share_pct": 69,
+      "subscribed_share_pct": 13,
+      "repeat_share_pct": 23.2,
+      "min_months_observed": 13
+    },
+    {
+      "quarter": "2025Q4",
+      "partial": false,
+      "new_guests_index": 52,
+      "email_share_pct": 72,
+      "subscribed_share_pct": 39,
+      "repeat_share_pct": 25.8,
+      "min_months_observed": 10
+    },
+    {
+      "quarter": "2026Q1",
+      "partial": false,
+      "new_guests_index": 50,
+      "email_share_pct": 79,
+      "subscribed_share_pct": 58,
+      "repeat_share_pct": 19.1,
+      "min_months_observed": 7
+    },
+    {
+      "quarter": "2026Q2",
+      "partial": false,
+      "new_guests_index": 49,
+      "email_share_pct": 81,
+      "subscribed_share_pct": 19,
+      "repeat_share_pct": 15.0,
+      "min_months_observed": 4
+    },
+    {
+      "quarter": "2026Q3",
+      "partial": false,
+      "new_guests_index": 47,
+      "email_share_pct": 78,
+      "subscribed_share_pct": 5,
+      "repeat_share_pct": 11.0,
+      "min_months_observed": 1
+    },
+    {
+      "quarter": "2026Q4",
+      "partial": true,
+      "new_guests_index": 37,
+      "email_share_pct": 72,
+      "subscribed_share_pct": 4,
+      "repeat_share_pct": 6.7,
+      "min_months_observed": 0
+    }
+  ],
+  "new_guests_per_100_non_doordash_orders": [
+    {
+      "quarter": "2024Q4",
+      "partial": true,
+      "value": 36.0
+    },
+    {
+      "quarter": "2025Q1",
+      "partial": false,
+      "value": 20.2
+    },
+    {
+      "quarter": "2025Q2",
+      "partial": false,
+      "value": 17.1
+    },
+    {
+      "quarter": "2025Q3",
+      "partial": false,
+      "value": 17.0
+    },
+    {
+      "quarter": "2025Q4",
+      "partial": false,
+      "value": 11.4
+    },
+    {
+      "quarter": "2026Q1",
+      "partial": false,
+      "value": 10.9
+    },
+    {
+      "quarter": "2026Q2",
+      "partial": false,
+      "value": 10.3
+    },
+    {
+      "quarter": "2026Q3",
+      "partial": false,
+      "value": 11.1
+    },
+    {
+      "quarter": "2026Q4",
+      "partial": true,
+      "value": 13.5
+    }
+  ],
+  "channel_share_of_payments_pct": {
+    "2024Q4": {
+      "gift_card": 0.6,
+      "in_store": 89.2,
+      "own_delivery_phone": 10.2
+    },
+    "2025Q1": {
+      "gift_card": 0.8,
+      "in_store": 86.2,
+      "own_delivery_phone": 13.0
+    },
+    "2025Q2": {
+      "in_store": 89.5,
+      "own_delivery_phone": 10.5
+    },
+    "2025Q3": {
+      "in_store": 89.8,
+      "own_delivery_phone": 10.2
+    },
+    "2025Q4": {
+      "doordash": 11.3,
+      "in_store": 82.7,
+      "own_delivery_phone": 6.0
+    },
+    "2026Q1": {
+      "doordash": 19.5,
+      "in_store": 67.8,
+      "own_delivery_phone": 2.7,
+      "own_online": 10.0
+    },
+    "2026Q2": {
+      "doordash": 20.4,
+      "in_store": 65.4,
+      "own_delivery_phone": 1.9,
+      "own_online": 12.4
+    },
+    "2026Q3": {
+      "doordash": 21.2,
+      "in_store": 62.7,
+      "own_delivery_phone": 1.9,
+      "own_online": 14.2
+    },
+    "2026Q4": {
+      "doordash": 21.0,
+      "in_store": 61.3,
+      "own_delivery_phone": 1.8,
+      "own_online": 15.9
+    }
+  },
+  "avg_ticket_index_2026_vs_in_store": {
+    "doordash": 1.9,
+    "in_store": 1.0,
+    "own_delivery_phone": 3.8,
+    "own_online": 2.35
+  },
+  "doordash_last_12m": {
+    "share_of_sales_pct": 26.7,
+    "share_of_payments_pct": 20.0,
+    "fees_as_pct_of_all_sales": [
+      5.3,
+      10.7
+    ],
+    "take_rates_assumed": [
+      0.2,
+      0.4
+    ]
+  }
+}

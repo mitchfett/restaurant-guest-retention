@@ -1,0 +1,15 @@
+# Raw POS exports, the local database and the hashing salt contain or protect personal data. Never commit.
+data/raw/
+database/
+*.db
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
