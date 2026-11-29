@@ -16,7 +16,7 @@ Code: `python -m src.retention.ingest` then `python -m src.retention.analyze` (q
 
 ### 1. The store can identify about 1 in 4 of its orders
 
-Known-guest visits are **26%** of all orders. A Toast guest profile exists only when an order carries a phone number or email: online orders and phone delivery do, walk-in pickup usually doesn't.
+Known-guest visits are **26%** of all orders recorded in Toast (slightly high, since DoorDash orders before October 2025 weren't recorded; see Limits). A Toast guest profile exists only when an order carries a phone number or email: online orders and phone delivery do, walk-in pickup usually doesn't.
 
 The orders the store *can* identify are its larger ones. A known guest's average visit is **1.8×** the average order. By channel (2026, average payment, in store = 1.0):
 
@@ -27,7 +27,7 @@ The orders the store *can* identify are its larger ones. A known guest's average
 | DoorDash | 1.9 | No: DoorDash keeps the guest |
 | In store / pickup | 1.0 | Usually not |
 
-### 2. Growth came through channels where the guest is anonymous
+### 2. Order growth came through walk-in pickup, where the guest is anonymous
 
 | Quarter | DoorDash | In store | Phone delivery | Own online | New known guests per 100 non-DoorDash orders |
 |---|---:|---:|---:|---:|---:|
@@ -38,9 +38,9 @@ The orders the store *can* identify are its larger ones. A known guest's average
 | 2026 Q2 | 20% | 65% | 2% | 12% | 10.3 |
 | 2026 Q3 | 21% | 63% | 2% | 14% | 11.1 |
 
-*Share of payments by channel. DoorDash was connected to Toast in October 2025 (before that it ran on a separate tablet, so earlier quarters undercount total orders). Toast online ordering launched in January 2026.*
+*Share of payments recorded in Toast, by channel. The store has used DoorDash since 2023; its orders appear in Toast only from October 2025, when the DoorDash integration went live (before that they came through a separate tablet). So "–" for DoorDash means not recorded, not zero, and earlier in-store shares are overstated. Toast online ordering launched in January 2026. The last column excludes DoorDash, so it compares like with like across the whole period.*
 
-Online ordering now captures email for about **80%** of new guests (up from about 65% in 2025). But the number of new known guests stayed flat while order volume rose, so the share of the business the store can reach again fell by about a third. Phone delivery fell as online ordering grew (likely the same guests switching, which this data can't confirm), so those guests stay identified. The growth came through DoorDash and walk-in pickup, where guests aren't identified.
+Online ordering now captures email for about **80%** of new guests (up from about 65% in 2025). But non-DoorDash orders rose about a third from 2025 Q4 while the number of new known guests stayed flat, so the share of new business the store can reach again fell by about a third. Phone delivery fell as online ordering grew (likely the same guests switching, which this data can't confirm), so those guests stay identified. The extra orders came mostly through walk-in pickup, where guests aren't identified. DoorDash isn't new growth: it has run since 2023 and is about 20% of payments now that it is recorded, and its guests stay with DoorDash.
 
 ### 3. Most known guests order once, and a few carry the revenue
 
@@ -87,5 +87,5 @@ This store already has its own online ordering through Toast, so the opportunity
 
 - **No order-level guest history.** The Guestbook gives first visit, last visit and visit count, not each visit's date. Cohort repeat rates are right-censored, so newer cohorts look worse partly because they've had less time. Compare cohorts of similar age.
 - **Spend definitions differ.** Toast's lifetime spend may include tax and tip; order totals are net sales. Ratios between the two are approximate.
-- **Coverage changes over time.** DoorDash orders only appear in Toast from October 2025, and some 2025 walk-in pickups were rung up as "Dine In".
+- **Coverage changes over time.** The store has used DoorDash since 2023, but its orders appear in Toast only from October 2025, when the integration went live. Before that, channel shares leave DoorDash out and the identified share of orders is slightly overstated; the capture rate excludes DoorDash and is unaffected. Some 2025 walk-in pickups were rung up as "Dine In".
 - **Guest profiles depend on staff habits** (whether a phone number is taken at pickup), so capture rates partly measure process, not guests.

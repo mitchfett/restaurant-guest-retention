@@ -16,7 +16,7 @@ QUARTERS = ["2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"
 CHANNELS = [("in_store", "In store / pickup", "#257de0"), ("own_delivery_phone", "Phone delivery", "#f2a600"),
             ("own_online", "Own online ordering", "#00b894"), ("doordash", "DoorDash", "#f47230")]
 INK, INK2, GRID, BG = "#191919", "#666666", "#e4e7ea", "#ffffff"
-EVENTS = [("2025Q4", "DoorDash joins Toast"), ("2026Q1", "Online ordering launches")]
+EVENTS = [("2025Q4", "DoorDash connected to Toast"), ("2026Q1", "Online ordering launches")]
 
 
 def qlabel(x: float, base: float, q: str) -> str:
@@ -31,8 +31,8 @@ def svg() -> str:
     cap = {x["quarter"]: x["value"] for x in d["new_guests_per_100_non_doordash_orders"]}
     W, H = 960, 445
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-           f'aria-label="Left: share of payments by channel each quarter from 2025 Q1 to 2026 Q3. In store falls from about 90% to 63% '
-           f'as DoorDash grows to 21% and own online ordering to 14%. Right: new identifiable guests per 100 non-DoorDash orders falls '
+           f'aria-label="Left: share of payments recorded in Toast by channel each quarter from 2025 Q1 to 2026 Q3. DoorDash has run since 2023 but '
+           f'appears in Toast only from 2025 Q4, at about 20% of payments; own online ordering grows to 14% as phone delivery falls. Right: new identifiable guests per 100 non-DoorDash orders falls '
            f'from {cap["2025Q1"]} in 2025 Q1 to about 11 from 2025 Q4 on.">',
            f'<rect width="{W}" height="{H}" fill="{BG}"/>',
            '<style>text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;fill:%s}.s{fill:%s;font-size:12px}'
@@ -41,7 +41,7 @@ def svg() -> str:
     # ---- left: 100% stacked bars
     x0, y0, pw, ph = 50, 70, 440, 280
     out.append(f'<text class="h" x="{x0 - 30}" y="30">How orders reached the store</text>')
-    out.append(f'<text class="s" x="{x0 - 30}" y="50">Share of payments by channel</text>')
+    out.append(f'<text class="s" x="{x0 - 30}" y="50">Share of payments by channel. DoorDash recorded in Toast from Q4 2025</text>')
     for pctv in (0, 50, 100):
         y = y0 + ph - ph * pctv / 100
         out.append(f'<line x1="{x0}" x2="{x0 + pw}" y1="{y}" y2="{y}" stroke="{GRID}"/>')
@@ -63,6 +63,9 @@ def svg() -> str:
                            f'style="fill:#fff">{shares.get(c, 0):.0f}%</text>')
             top -= h
         out.append(qlabel(bx + bw / 2, y0 + ph, q))
+        if q == "2025Q4":  # DoorDash ran on a separate tablet before this; it was not missing, just unrecorded
+            out.append(f'<line x1="{bx - (step - bw) / 2:.1f}" x2="{bx - (step - bw) / 2:.1f}" y1="{y0 - 4}" y2="{y0 + ph}" '
+                       f'stroke="{INK2}" stroke-dasharray="3 4"/>')
     # legend
     lx = x0
     for c, name, col in CHANNELS:
@@ -87,7 +90,7 @@ def svg() -> str:
     for q, label in EVENTS:
         i = QUARTERS.index(q); ex = px(i) - step2 / 2
         out.append(f'<line x1="{ex:.1f}" x2="{ex:.1f}" y1="{y0 - 4}" y2="{y0 + ph}" stroke="{INK2}" stroke-dasharray="3 4"/>')
-    out.append(f'<text class="s" x="{px(3) - step2 / 2 - 6:.1f}" y="{y0 + 8}" text-anchor="end">DoorDash joins Toast →</text>')
+    out.append(f'<text class="s" x="{px(3) - step2 / 2 - 6:.1f}" y="{y0 + 8}" text-anchor="end">DoorDash connected to Toast →</text>')
     out.append(f'<text class="s" x="{px(4) - step2 / 2 + 6:.1f}" y="{y0 + 26}">← Online ordering launches</text>')
     pts = " ".join(f"{px(i):.1f},{py(cap[q]):.1f}" for i, q in enumerate(QUARTERS))
     out.append(f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>')

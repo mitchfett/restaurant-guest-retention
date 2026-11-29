@@ -6,12 +6,12 @@ Part of a series: [Project 1 + 2: Restaurant Prospect Intelligence](https://gith
 
 > Published as percentages and indexes only. No guest names, phone numbers, emails or card details are loaded or stored. See [Data handling](#data-handling).
 
-![Left: share of payments by channel, 2025 Q1 to 2026 Q3. Right: new identifiable guests per 100 non-DoorDash orders, falling from 20 to about 11.](docs/capture_vs_channels.svg)
+![Left: share of payments by channel, 2025 Q1 to 2026 Q3. DoorDash appears only from 2025 Q4, when it was connected to Toast. Right: new identifiable guests per 100 non-DoorDash orders, falling from 20 to about 11.](docs/capture_vs_channels.svg)
 
 ## Findings
 
 1. **About 1 in 4 orders (26%) comes from a guest the store can identify.** Those are its larger orders: a known guest's visit is 1.8× the average order. Walk-in pickup, the biggest channel, is almost entirely anonymous.
-2. **Growth came through channels where the guest is anonymous.** DoorDash went from 0% to 21% of payments after it was connected to Toast, and walk-in pickup kept growing. Toast online ordering captures email for about 80% of new guests, but new known guests per 100 non-DoorDash orders still fell from about 17 to about 11.
+2. **Order growth came through walk-in pickup, where the guest is anonymous.** Non-DoorDash orders rose about a third from late 2025 while new known guests stayed flat, so new known guests per 100 non-DoorDash orders fell from about 17 to about 11. Toast online ordering captures email for about 80% of new guests, but it mostly replaced phone delivery. DoorDash, which the store has used since 2023, is about 20% of payments once it is recorded in Toast (from Q4 2025), and keeps those guests.
 3. **70% of known guests order once.** The top 20% of guests account for 57% of known-guest spend. Repeat guests return about every 109 days, so the POS's default "lapsed after 30 days" overstates churn for a pizzeria.
 4. **Lapsed regulars are a ready-made win-back list.** They are 18% of known guests and 31% of known-guest spend.
 5. **Only 15% of known guests can be emailed.** 41% gave an email but were never asked to opt in, and the opt-in rate among new guests fell from 58% to 5% within 2026 while email capture held at about 80%.
@@ -60,5 +60,5 @@ Works for any Toast restaurant with the same three exports. Channel grouping is 
 
 - **No per-visit guest history.** The Guestbook gives first visit, last visit and visit count, so cohort repeat rates are right-censored. Compare cohorts of similar age.
 - **Spend definitions differ.** Guest lifetime spend may include tax and tip; order totals are net sales.
-- **Coverage changes:** DoorDash orders appear in Toast only from October 2025; some 2025 walk-in pickups were rung up as "Dine In".
+- **Coverage changes:** the store has used DoorDash since 2023, but DoorDash orders appear in Toast only from October 2025, when the integration went live (before that they came through a separate tablet). Channel shares before 2025 Q4 leave DoorDash out, and the 26% identified share is slightly high for that period. The capture rate excludes DoorDash, so it is unaffected. Some 2025 walk-in pickups were rung up as "Dine In".
 - **One store.** It shows what the data looks like and which questions to ask, not what every restaurant would see.
