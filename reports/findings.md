@@ -105,6 +105,8 @@ With an unticked box, the opt-in needs an incentive, such as a discount or a fre
 
 Over the last 52 weeks DoorDash was **28%** of the store's sales (ledger; Toast payments give 27% for the last 12 months) and **20%** of payments. At the owner-reported take of 20% commission, up to about 40% with fees and marketing, DoorDash fees equal **6–11% of the store's total sales**. DoorDash's share has risen from about 22% in 2025 to about 30% in 2026.
 
+For scale: on this store's average DoorDash order, the fees alone come to more than the whole three-visit program in the rule of thumb above, which Taffer costs at about $6 per guest for all three visits. DoorDash charges that on every order, and the guest stays DoorDash's.
+
 ## What this means for Owner.com
 
 This store already has its own online ordering through Toast, so the opportunity here is **retention, not ordering**, the same pattern as the #1 prospect in [Project 1's report 03](https://github.com/mitchfett/local-business-prospect-scoring/blob/main/reports/03_deep_dive_uncle_fatihs.md). Mapped to Owner's listed products:

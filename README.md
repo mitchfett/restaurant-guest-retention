@@ -17,7 +17,7 @@ Part of a series: [Project 1 + 2: Restaurant Prospect Intelligence](https://gith
    ![Of 100 first-time guests, 40 come back for a second visit, 23 a third, 14 a fourth and 8 a sixth; the chance of returning rises with each visit.](docs/visit_ladder.svg)
 4. **Lapsed regulars are a ready-made win-back list.** They are 18% of known guests and 31% of known-guest spend.
 5. **Only 15% of known guests can be emailed.** 41% gave an email but have no opt-in on record. New guests opted in at 75–85% until the week of April 21, 2026, then at near 0%: the checkout box is now unticked by default, and nothing gives guests a reason to tick it.
-6. **DoorDash fees equal 6–11% of total store sales,** at 28% of sales and the owner-reported 20–40% total take.
+6. **DoorDash fees equal 6–11% of total store sales,** at 28% of sales and the owner-reported 20–40% total take. The fees on one average DoorDash order come to more than a whole three-visit welcome program costs per guest.
 
 Full write-up, the Owner.com mapping and limits: **[reports/findings.md](reports/findings.md)**.
 
